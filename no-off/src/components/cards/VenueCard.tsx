@@ -22,7 +22,7 @@ export function VenueCard({ venue, stats }: { venue: Venue; stats?: VenueStats }
       </div>
       <div className="flex items-end justify-between gap-3 p-5">
         <div className="min-w-0">
-          <h3 className="truncate font-display text-[17px] font-bold uppercase tracking-tight transition-colors group-hover:text-red-bright">{venue.name}</h3>
+          <h3 className="truncate font-display text-[17px] font-bold tracking-[-0.03em] transition-colors group-hover:text-brand-bright">{venue.name}</h3>
           <p className="mt-1.5 truncate text-[11px] text-mute">
             {venue.neighborhood} · {venue.city} · {priceLabel(venue.price_range)}
           </p>

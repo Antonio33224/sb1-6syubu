@@ -28,7 +28,7 @@ import type {
   VenueReview,
   VenueStats,
 } from '@/types';
-import { mapPublicEvent, placeholderVenue, PUBLIC_EVENT_COLUMNS } from '@/lib/public-events';
+import { isMissingColumnError, mapPublicEvent, placeholderVenue, PUBLIC_EVENT_COLUMNS, PUBLIC_EVENT_COLUMNS_LEGACY } from '@/lib/public-events';
 import { ServiceError, type DataService, type ImageBucket } from './data-service';
 import { sortReviews } from '@/lib/reviews';
 import { reportLoginFailure } from './login-guard';
@@ -386,18 +386,28 @@ export class SupabaseService implements DataService {
   }
 
   // Lê a VIEW public_events: festas ocultas não existem e campos ocultos chegam NULL.
+  /** Colunas da view: com a 0009 aplicada, inclui destaque/estado de venda; senão cai para as antigas. */
+  private eventColumns = PUBLIC_EVENT_COLUMNS;
+
   async listEvents(f: EventFilter = {}) {
-    let q = this.sb.from('public_events').select(PUBLIC_EVENT_COLUMNS).order('event_date', { ascending: !f.pastOnly });
-    const today = new Date().toISOString().slice(0, 10);
-    if (f.venueId) q = q.eq('venue_id', f.venueId);
-    if (f.upcomingOnly) q = q.gte('event_date', today);
-    if (f.pastOnly) q = q.lt('event_date', today);
-    if (f.from) q = q.gte('event_date', f.from);
-    if (f.to) q = q.lte('event_date', f.to);
-    if (f.style) q = q.contains('music_styles', [f.style]);
-    if (f.maxPrice) q = q.lte('ticket_price', f.maxPrice);
-    if (f.city) q = q.eq('city', f.city);
-    const { data, error } = await q;
+    const build = (cols: string) => {
+      let q = this.sb.from('public_events').select(cols).order('event_date', { ascending: !f.pastOnly });
+      const today = new Date().toISOString().slice(0, 10);
+      if (f.venueId) q = q.eq('venue_id', f.venueId);
+      if (f.upcomingOnly) q = q.gte('event_date', today);
+      if (f.pastOnly) q = q.lt('event_date', today);
+      if (f.from) q = q.gte('event_date', f.from);
+      if (f.to) q = q.lte('event_date', f.to);
+      if (f.style) q = q.contains('music_styles', [f.style]);
+      if (f.maxPrice) q = q.lte('ticket_price', f.maxPrice);
+      if (f.city) q = q.eq('city', f.city);
+      return q;
+    };
+    let { data, error } = await build(this.eventColumns);
+    if (error && isMissingColumnError(error) && this.eventColumns !== PUBLIC_EVENT_COLUMNS_LEGACY) {
+      this.eventColumns = PUBLIC_EVENT_COLUMNS_LEGACY;
+      ({ data, error } = await build(this.eventColumns));
+    }
     fail(error);
     const rows = (data ?? []) as unknown as Record<string, unknown>[];
     const venues = await this.venuesFor(rows);
@@ -405,7 +415,12 @@ export class SupabaseService implements DataService {
   }
 
   async getEvent(slug: string) {
-    const { data, error } = await this.sb.from('public_events').select(PUBLIC_EVENT_COLUMNS).eq('slug', slug).maybeSingle();
+    const run = (cols: string) => this.sb.from('public_events').select(cols).eq('slug', slug).maybeSingle();
+    let { data, error } = await run(this.eventColumns);
+    if (error && isMissingColumnError(error) && this.eventColumns !== PUBLIC_EVENT_COLUMNS_LEGACY) {
+      this.eventColumns = PUBLIC_EVENT_COLUMNS_LEGACY;
+      ({ data, error } = await run(this.eventColumns));
+    }
     fail(error);
     if (!data) return null;
     const row = data as unknown as Record<string, unknown>;
@@ -490,6 +505,15 @@ export class SupabaseService implements DataService {
     return this.sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
   }
 
+  // ------------------------------------------------------------ prova social
+  /** Compradores distintos com pedido pago (RPC agregada da 0009). null = indisponível. */
+  async getBuyersCount() {
+    const { data, error } = await this.sb.rpc('public_buyers_count');
+    if (error) return null;
+    const n = Number(data);
+    return Number.isFinite(n) ? n : null;
+  }
+
   // ------------------------------------------------------------ newsletter
   async subscribeNewsletter(email: string) {
     if (!validateEmail(email)) throw new ServiceError('Informe um e-mail válido.');
@@ -563,7 +587,7 @@ export class SupabaseService implements DataService {
     upsertEvent: async (e: Partial<EventItem> & { name: string; venue_id: string }) => {
       // Campos calculados/da view não são colunas da tabela.
       const {
-        id, created_at: _c, venue: _v, hidden: _h, tickets_sold: _t, has_tickets: _ht, ...rest
+        id, created_at: _c, venue: _v, hidden: _h, tickets_sold: _t, has_tickets: _ht, sales_state: _ss, ...rest
       } = e as EventItem & { venue?: unknown };
       const payload = { ...rest, slug: e.slug || slugify(`${e.name}-${e.event_date}`) };
       const q = id ? this.sb.from('events').update(payload).eq('id', id) : this.sb.from('events').insert(payload);

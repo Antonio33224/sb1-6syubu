@@ -63,7 +63,7 @@ export interface Venue {
   opens_at?: string | null;
   closes_at?: string | null;
   /**
-   * Estabelecimento INDICADO pela curadoria NO OFF. Exibido para todos os
+   * Estabelecimento INDICADO pela curadoria Ingressos+. Exibido para todos os
    * usuários com o rótulo "INDICADO"; não altera notas nem rankings.
    */
   is_indicated?: boolean;
@@ -116,6 +116,8 @@ export interface ReviewRevision extends CriteriaScores {
 
 export type EventStatus = 'draft' | 'published' | 'cancelled' | 'suspended';
 export type EventVisibility = 'hidden' | 'partial' | 'visible';
+/** Ver supabase/migrations/0009_ingressos_plus.sql (event_sales_state). */
+export type SalesState = 'on_sale' | 'upcoming' | 'paused' | 'sold_out' | 'ended' | 'none';
 
 /** Campos que o super admin escondeu (o valor real NÃO vem do servidor). */
 export interface HiddenFields {
@@ -143,7 +145,7 @@ export interface EventItem {
   music_styles: string[];
   is_demo: boolean;
   created_at: string;
-  // ---- NO OFF: venda de ingressos
+  // ---- Venda de ingressos
   category?: VenueCategory;
   gallery?: string[];
   location_name?: string | null;
@@ -152,9 +154,14 @@ export interface EventItem {
   state?: string | null;
   capacity?: number | null;
   tickets_sold?: number | null;
-  /** Há lotes de ingressos à venda pela NO OFF. */
+  /** Há lotes de ingressos à venda pela plataforma. */
   has_tickets?: boolean;
   hidden?: HiddenFields;
+  /** Destaque da Home — definido somente pelo super admin (migração 0009). */
+  featured?: boolean;
+  featured_order?: number;
+  /** Estado agregado da venda, calculado no banco a partir dos lotes reais. */
+  sales_state?: SalesState;
   // Somente no painel (produtor/super admin):
   producer_id?: string | null;
   status?: EventStatus;

@@ -270,6 +270,9 @@ export interface AdminEventRow {
   capacity: number | null;
   sold: number;
   gross: number;
+  /** Destaque da Home (ausente antes da migração 0009). */
+  featured?: boolean;
+  featured_order?: number;
 }
 
 export interface AdminProducerRow {

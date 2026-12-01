@@ -168,10 +168,10 @@ function Discover() {
 
       <section className="container-site py-10 sm:py-14">
         {discoverCategory && (
-          <div className="relative mb-8 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-card border border-red/40 bg-red-soft px-5 py-4">
+          <div className="relative mb-8 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-card border border-brand/40 bg-brand-soft px-5 py-4">
             <div>
-              <p className="text-[9px] font-extrabold uppercase tracking-wide2 text-red-bright">Categoria</p>
-              <p className="mt-1 font-display text-[22px] font-extrabold uppercase tracking-tight">{discoverCategory.label}</p>
+              <p className="text-[9px] font-extrabold uppercase tracking-wide2 text-brand-bright">Categoria</p>
+              <p className="mt-1 font-display text-[22px] font-extrabold tracking-[-0.03em]">{discoverCategory.label}</p>
               <p className="mt-1 text-[12px] text-mute">{discoverCategory.blurb}</p>
             </div>
             <button onClick={clearCategory} className="btn-ghost btn-sm"><X className="h-3.5 w-3.5" /> Limpar categoria</button>
@@ -226,7 +226,7 @@ function Discover() {
                     <div key={v.id} className="relative">
                       <VenueCard venue={v} stats={base!.stats[v.id]} />
                       {quick === 'proximas' && geo && (
-                        <span className="pointer-events-none absolute left-4 top-12 text-[10px] font-semibold text-red-bright">{distanceKm(geo, v).toFixed(1)} km</span>
+                        <span className="pointer-events-none absolute left-4 top-12 text-[10px] font-semibold text-brand-bright">{distanceKm(geo, v).toFixed(1)} km</span>
                       )}
                     </div>
                   ))}

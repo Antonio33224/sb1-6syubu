@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StaticPage } from '@/components/layout/StaticPage';
-import { SLOGAN } from '@/lib/brand';
+import { SITE_NAME, TAGLINE } from '@/lib/brand';
 
-export const metadata: Metadata = { title: 'Sobre a NO OFF' };
+export const metadata: Metadata = { title: 'Sobre nós', description: `${SITE_NAME}: ${TAGLINE}` };
 
 export default function SobrePage() {
   return (
-    <StaticPage eyebrow="Sobre a NO OFF" title={`${SLOGAN}.`}>
+    <StaticPage eyebrow="Sobre nós" title="Viva mais. Com ingressos+.">
       <p>
-        A NO OFF é uma plataforma de venda de ingressos para a vida noturna. Festas, eventos e casas noturnas em um só lugar: você descobre,
-        compara pelas avaliações da comunidade e compra o ingresso com segurança — da boate de bairro ao maior festival do país.
+        O {SITE_NAME} é uma plataforma de venda de ingressos para shows, festas, festivais e casas noturnas. {TAGLINE} Você descobre,
+        compara pelas avaliações da comunidade e compra o ingresso com segurança — da festa de bairro ao maior festival do país.
       </p>
       <h2>Ingressos</h2>
       <p>
@@ -26,7 +26,7 @@ export default function SobrePage() {
       <p>Estabelecimentos e produtores não pagam por posição, não podem editar nem excluir avaliações legítimas e não compram o Selo Approved.</p>
       <h2>Para produtores</h2>
       <p>
-        Produtores criam as próprias festas, configuram lotes, lista VIP e fazem o check-in na portaria pelo <Link href="/produtor">Painel do produtor</Link>.
+        Produtores criam os próprios eventos, configuram lotes, lista VIP e fazem o check-in na entrada pelo <Link href="/produtor">Painel do produtor</Link>.
       </p>
     </StaticPage>
   );

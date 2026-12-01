@@ -2,7 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { clsx } from 'clsx';
-import { Bookmark, Flag, Heart, Share2 } from 'lucide-react';
+import { Flag, Heart, Share2 } from 'lucide-react';
 import { useApp, useToast } from '@/components/providers/AppProviders';
 import { Modal } from '@/components/ui/Controls';
 
@@ -46,19 +46,20 @@ export function FavoriteButton({ venueId, eventId, variant = 'button', className
         disabled={busy}
         aria-pressed={active}
         aria-label={active ? 'Remover dos favoritos' : 'Favoritar'}
+        title={active ? 'Remover dos favoritos' : 'Favoritar'}
         className={clsx(
-          'flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-colors',
-          active ? 'border-red bg-red text-bone' : 'border-bone/30 bg-ink/50 text-bone hover:border-bone',
+          'flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 hover:scale-105 disabled:opacity-60',
+          active ? 'border-brand-vivid bg-brand/90 text-bone shadow-glow' : 'border-white/20 bg-ink/55 text-bone hover:border-white/50',
           className,
         )}
       >
-        <Bookmark className="h-4 w-4" fill={active ? 'currentColor' : 'none'} />
+        <Heart key={String(active)} className={clsx('h-[17px] w-[17px]', active && 'animate-pop')} fill={active ? 'currentColor' : 'none'} strokeWidth={2} />
       </button>
     );
 
   return (
     <button onClick={toggle} disabled={busy} aria-pressed={active} className={clsx(active ? 'btn-primary' : 'btn-outline', className)}>
-      <Bookmark className="h-4 w-4" fill={active ? 'currentColor' : 'none'} />
+      <Heart key={String(active)} className={clsx('h-4 w-4', active && 'animate-pop')} fill={active ? 'currentColor' : 'none'} />
       {active ? 'Favoritado' : 'Favoritar'}
     </button>
   );
@@ -118,7 +119,7 @@ export function LikeButton({ reviewId, likes, liked, authorId, onChange }: { rev
       aria-pressed={state.liked}
       className={clsx(
         'inline-flex items-center gap-1.5 text-[11px] font-semibold transition-colors',
-        state.liked ? 'text-red-bright' : 'text-mute hover:text-bone',
+        state.liked ? 'text-brand-bright' : 'text-mute hover:text-bone',
         own && 'cursor-default opacity-60',
       )}
       title={own ? 'Sua avaliação' : 'Curtir'}
@@ -167,8 +168,8 @@ export function ReportButton({ reviewId, authorId }: { reviewId: string; authorI
         <p className="text-sm text-mute">A denúncia é analisada pela moderação. Avaliações legítimas não são removidas a pedido de estabelecimentos.</p>
         <div className="mt-5 flex flex-col gap-2">
           {REASONS.map((r) => (
-            <label key={r} className={clsx('flex cursor-pointer items-center gap-3 rounded-card border px-4 py-3 text-sm transition-colors', reason === r ? 'border-red text-bone' : 'border-line text-mute')}>
-              <input type="radio" name="reason" className="accent-[#E10600]" checked={reason === r} onChange={() => setReason(r)} />
+            <label key={r} className={clsx('flex cursor-pointer items-center gap-3 rounded-card border px-4 py-3 text-sm transition-colors', reason === r ? 'border-brand text-bone' : 'border-line text-mute')}>
+              <input type="radio" name="reason" className="accent-brand-vivid" checked={reason === r} onChange={() => setReason(r)} />
               {r}
             </label>
           ))}

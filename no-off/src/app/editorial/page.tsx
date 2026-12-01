@@ -20,8 +20,8 @@ export default function EditorialPage() {
               <Photo src={lead.cover} alt={lead.title} priority />
             </div>
             <div className="flex flex-col justify-end p-7 sm:p-10">
-              <p className="eyebrow text-red-bright">{lead.kicker}</p>
-              <h2 className="mt-4 font-display text-[32px] font-extrabold uppercase leading-[0.95] tracking-tight transition-colors group-hover:text-red-bright sm:text-[44px]">{lead.title}</h2>
+              <p className="eyebrow text-brand-bright">{lead.kicker}</p>
+              <h2 className="mt-4 font-display text-[32px] font-extrabold leading-[0.95] tracking-[-0.03em] transition-colors group-hover:text-brand-bright sm:text-[44px]">{lead.title}</h2>
               <p className="mt-5 text-[15px] leading-relaxed text-mute">{lead.excerpt}</p>
               <p className="mt-8 text-[11px] uppercase tracking-nav text-mute">{formatDate(lead.date)} · {lead.readMinutes} min de leitura</p>
             </div>
@@ -33,7 +33,7 @@ export default function EditorialPage() {
               <div className="aspect-[16/10] overflow-hidden"><Photo src={a.cover} alt={a.title} /></div>
               <div className="p-6">
                 <p className="eyebrow">{a.kicker}</p>
-                <h3 className="mt-3 font-display text-[20px] font-extrabold uppercase leading-tight tracking-tight transition-colors group-hover:text-red-bright">{a.title}</h3>
+                <h3 className="mt-3 font-display text-[20px] font-extrabold leading-tight tracking-[-0.03em] transition-colors group-hover:text-brand-bright">{a.title}</h3>
                 <p className="mt-3 line-clamp-2 text-[13px] text-mute">{a.excerpt}</p>
                 <span className="link-arrow mt-6">Ler <ArrowRight className="h-3.5 w-3.5" /></span>
               </div>

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { clsx } from 'clsx';
-import { Check, Clock, Lock } from 'lucide-react';
+import { Check, Clock, Lock, ShieldCheck, Ticket } from 'lucide-react';
 import { useApp } from '@/components/providers/AppProviders';
 import { FieldError } from '@/components/ui/Controls';
 import { EmptyState, Skeleton } from '@/components/ui/States';
@@ -187,39 +187,54 @@ function Checkout() {
   const ss = String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
 
   return (
-    <section className="container-site py-12 sm:py-16">
-      <p className="eyebrow">Checkout</p>
-      <h1 className="mt-3 font-display text-[36px] font-extrabold uppercase leading-none tracking-tight sm:text-[48px]">Finalizar compra</h1>
-      <ol className="mt-8 flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-nav">
+    <section className="relative">
+      <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-70" />
+      <div className="container-site relative py-10 sm:py-14">
+      <p className="eyebrow-brand">Checkout seguro</p>
+      <h1 className="mt-4 font-display text-[34px] font-extrabold leading-none tracking-[-0.035em] sm:text-[46px]">Finalizar compra</h1>
+      <ol className="no-scrollbar -mx-5 mt-8 flex gap-2 overflow-x-auto px-5 text-[12px] font-bold sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Etapas da compra">
         {(['Ingressos', 'Seus dados', 'Pagamento', 'Confirmação'] as const).map((label, i) => {
           const idx = step === 'dados' ? 1 : paid ? 3 : 2;
           return (
-            <li key={label} className={clsx('flex items-center gap-2 rounded-full border px-4 py-2', i < idx ? 'border-line text-mute' : i === idx ? 'border-red-bright text-red-bright' : 'border-line text-mute/60')}>
-              {i < idx ? <Check className="h-3 w-3" /> : <span>{i + 1}</span>} {label}
+            <li
+              key={label}
+              aria-current={i === idx ? 'step' : undefined}
+              className={clsx(
+                'flex shrink-0 items-center gap-2 rounded-full border px-4 py-2',
+                i < idx ? 'border-brand/40 bg-brand-soft text-brand-bright' : i === idx ? 'border-transparent bg-brand text-bone shadow-glow' : 'border-line text-mute',
+              )}
+            >
+              <span className={clsx('flex h-5 w-5 items-center justify-center rounded-full text-[11px]', i === idx ? 'bg-white/20' : i < idx ? 'bg-brand/30' : 'bg-panel-2')}>
+                {i < idx ? <Check className="h-3 w-3" /> : i + 1}
+              </span>
+              {label}
             </li>
           );
         })}
       </ol>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-        <div>
+      <div className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+        <div className="order-2 lg:order-1">
           {order && !paid && (
-            <div className={clsx('mb-6 flex items-center gap-3 rounded-card border px-4 py-3 text-[13px]', expired ? 'border-red-bright bg-red-soft' : 'border-line bg-panel')} role="timer" aria-live="polite">
-              <Clock className="h-4 w-4 text-red-bright" />
-              {expired ? 'Sua reserva expirou e os ingressos foram liberados.' : <>Ingressos reservados por <strong className="font-display">{mm}:{ss}</strong></>}
+            <div className={clsx('mb-6 flex items-center gap-3 rounded-2xl border px-5 py-4 text-[14px]', expired ? 'border-rose-400/40 bg-rose-400/10' : 'border-brand/30 bg-brand-soft')} role="timer" aria-live="polite">
+              <Clock className={clsx('h-5 w-5', expired ? 'text-rose-300' : 'text-brand-bright')} />
+              {expired ? 'Sua reserva expirou e os ingressos foram liberados.' : <>Ingressos reservados por <strong className="font-display text-[16px] font-extrabold tabular-nums">{mm}:{ss}</strong></>}
             </div>
           )}
 
           {step === 'dados' && (
-            <form onSubmit={reserve} className="card grid gap-4 p-6 sm:grid-cols-2 sm:p-8" noValidate>
-              <p className="eyebrow sm:col-span-2">Dados do comprador</p>
+            <form onSubmit={reserve} className="card grid gap-5 p-6 sm:grid-cols-2 sm:p-8" noValidate>
+              <div className="sm:col-span-2">
+                <p className="text-[18px] font-extrabold tracking-[-0.02em]">Dados do comprador</p>
+                <p className="mt-1 text-[13px] text-mute">Usados para emitir os ingressos nominais e enviar a confirmação.</p>
+              </div>
               <label className="sm:col-span-2"><span className="field-label">Nome completo</span><input className="field" autoComplete="name" required value={buyer.name} onChange={(e) => setBuyer({ ...buyer, name: e.target.value })} /></label>
               <label><span className="field-label">CPF</span><input className="field" inputMode="numeric" autoComplete="off" required value={formatCpf(buyer.cpf)} onChange={(e) => setBuyer({ ...buyer, cpf: onlyDigits(e.target.value).slice(0, 11) })} placeholder="000.000.000-00" /></label>
               <label><span className="field-label">Celular</span><input className="field" inputMode="tel" autoComplete="tel-national" required value={buyer.phone} onChange={(e) => setBuyer({ ...buyer, phone: formatPhone(e.target.value) })} placeholder="(21) 99999-9999" /></label>
               <label className="sm:col-span-2"><span className="field-label">E-mail (receberá os ingressos)</span><input className="field" type="email" autoComplete="email" required value={buyer.email} onChange={(e) => setBuyer({ ...buyer, email: e.target.value })} /></label>
-              <p className="text-[11px] text-mute sm:col-span-2">Os ingressos são nominais ao comprador. Seus dados são compartilhados apenas com o produtor da festa para controle de acesso, conforme a <Link href="/privacidade">política de privacidade</Link>.</p>
+              <p className="text-[12px] leading-relaxed text-mute sm:col-span-2">Os ingressos são nominais ao comprador. Seus dados são compartilhados apenas com o produtor do evento para controle de acesso, conforme a <Link href="/privacidade" className="text-brand-bright hover:underline">política de privacidade</Link>.</p>
               <div className="sm:col-span-2"><FieldError message={error} /></div>
-              <div className="flex flex-wrap justify-between gap-3 sm:col-span-2">
+              <div className="flex flex-col-reverse gap-3 sm:col-span-2 sm:flex-row sm:justify-between">
                 <Link href={`/eventos/${event.slug}`} className="btn-ghost">Voltar</Link>
                 <button disabled={busy} className="btn-primary"><Lock className="h-4 w-4" /> {busy ? 'Reservando…' : 'Reservar e pagar'}</button>
               </div>
@@ -253,30 +268,42 @@ function Checkout() {
           )}
         </div>
 
-        <aside>
+        <aside className="order-1 lg:order-2">
           <div className="card sticky top-24 overflow-hidden">
-            <div className="border-b border-line p-6">
-              <p className="eyebrow">{d.full} · {event.start_time}</p>
-              <p className="mt-2 font-display text-[20px] font-extrabold uppercase leading-tight tracking-tight">{event.name}</p>
-              <p className="mt-1 text-[12px] text-mute">{event.venue.name} · {event.city ?? event.venue.city}</p>
+            <div className="relative h-28 overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={event.cover_image || '/images/hero-crowd.jpg'} alt="" className="photo h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-panel to-panel/20" />
             </div>
-            <ul className="divide-y divide-line">
+            <div className="-mt-8 border-b border-line px-6 pb-5">
+              <p className="relative text-[12px] font-bold text-brand-bright">{d.full} · {event.start_time}</p>
+              <p className="relative mt-1.5 font-display text-[20px] font-extrabold leading-tight tracking-[-0.02em]">{event.name}</p>
+              <p className="mt-1 text-[13px] text-mute">{event.venue.name} · {event.city ?? event.venue.city}</p>
+            </div>
+            <p className="px-6 pt-5 text-[13px] font-bold">Resumo do pedido</p>
+            <ul className="divide-y divide-line px-6">
               {lines.map((l) => (
-                <li key={l.batch_id} className="flex items-center justify-between gap-4 px-6 py-4 text-[13px]">
+                <li key={l.batch_id} className="flex items-center justify-between gap-4 py-3.5 text-[13px] text-soft">
                   <span>{l.quantity}× {TICKET_TYPE_LABEL[l.batch!.ticket_type]} · {l.batch!.name}</span>
-                  <span className="font-semibold">{brlCents(l.quantity * (l.batch!.price ?? 0))}</span>
+                  <span className="font-semibold text-bone">{brlCents(l.quantity * (l.batch!.price ?? 0))}</span>
                 </li>
               ))}
             </ul>
-            <div className="flex items-center justify-between border-t border-line px-6 py-5">
-              <span className="eyebrow">Total</span>
-              <span className="font-display text-[26px] font-extrabold text-red-bright">{brlCents(order ? Number(order.total) : subtotal)}</span>
+            <div className="mx-6 mt-2 flex items-center justify-between border-t border-line py-5">
+              <span className="text-[14px] font-bold">Total</span>
+              <span className="font-display text-[28px] font-extrabold tracking-[-0.02em]">{brlCents(order ? Number(order.total) : subtotal)}</span>
             </div>
+            <ul className="grid gap-2.5 border-t border-line bg-ink-2/60 px-6 py-5 text-[12px] text-soft">
+              <li className="flex items-center gap-2.5"><ShieldCheck className="h-4 w-4 text-brand-bright" /> Pagamento processado pelo provedor, com confirmação automática</li>
+              <li className="flex items-center gap-2.5"><Lock className="h-4 w-4 text-brand-bright" /> Conexão criptografada — não armazenamos dados de cartão</li>
+              <li className="flex items-center gap-2.5"><Ticket className="h-4 w-4 text-brand-bright" /> Ingresso com QR Code liberado assim que o pagamento é confirmado</li>
+            </ul>
             {order && options.environment === 'sandbox' && (
-              <p className="border-t border-line px-6 py-3 text-[11px] text-mute">Ambiente de teste: nenhuma cobrança real é feita.</p>
+              <p className="border-t border-line px-6 py-3 text-[12px] text-amber-300">Ambiente de teste: nenhuma cobrança real é feita.</p>
             )}
           </div>
         </aside>
+      </div>
       </div>
     </section>
   );

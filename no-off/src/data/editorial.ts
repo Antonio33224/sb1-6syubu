@@ -20,11 +20,11 @@ export const ARTICLES: Article[] = [
     kicker: 'Metodologia',
     excerpt: 'Média bayesiana, recência e confiabilidade da amostra: o que está por trás de cada posição.',
     cover: '/images/stage-truss.jpg',
-    author: 'Redação NO OFF',
+    author: 'Redação Ingressos+',
     date: '2026-11-02',
     readMinutes: 6,
     body: [
-      'Uma média simples mente. Uma casa com duas avaliações nota 10 não pode ficar à frente de um clube com trezentas avaliações nota 9.2. Por isso o NO OFF não ordena os rankings pela maior média.',
+      'Uma média simples mente. Uma casa com duas avaliações nota 10 não pode ficar à frente de um clube com trezentas avaliações nota 9.2. Por isso o Ingressos+ não ordena os rankings pela maior média.',
       'Usamos uma média bayesiana: cada estabelecimento começa "puxado" para a média geral da plataforma, e só se afasta dela à medida que acumula avaliações. Quanto maior a amostra, mais a nota reflete a opinião real do público.',
       'A recência também pesa. Avaliações recentes contam mais do que avaliações antigas, porque a noite muda rápido: uma reforma de som, uma troca de residente ou uma nova política de filas aparecem no ranking em semanas, não em anos.',
       'Por fim, a confiabilidade. Avaliações denunciadas perdem peso até a moderação decidir, e avaliações removidas por manipulação deixam de contar imediatamente. Cada usuário só mantém uma avaliação ativa por casa — pode atualizá-la, mas não multiplicá-la.',
@@ -36,7 +36,7 @@ export const ARTICLES: Article[] = [
     kicker: 'Cena',
     excerpt: 'Como a zona portuária virou o endereço mais disputado da música eletrônica carioca.',
     cover: '/images/warehouse-party.jpg',
-    author: 'Redação NO OFF',
+    author: 'Redação Ingressos+',
     date: '2026-10-21',
     readMinutes: 8,
     body: [
@@ -51,7 +51,7 @@ export const ARTICLES: Article[] = [
     kicker: 'Guia',
     excerpt: 'Do ingresso à volta para casa: o que observar para aproveitar sem perrengue.',
     cover: '/images/festival-stage.jpg',
-    author: 'Redação NO OFF',
+    author: 'Redação Ingressos+',
     date: '2026-10-08',
     readMinutes: 5,
     body: [
@@ -66,7 +66,7 @@ export const ARTICLES: Article[] = [
     kicker: 'Cultura',
     excerpt: 'As festas que só tocam discos e por que o público está voltando para elas.',
     cover: '/images/vinyl.jpg',
-    author: 'Redação NO OFF',
+    author: 'Redação Ingressos+',
     date: '2026-09-27',
     readMinutes: 7,
     body: [
@@ -77,10 +77,10 @@ export const ARTICLES: Article[] = [
   {
     slug: 'o-que-e-o-selo-approved',
     title: 'O que é o selo Approved',
-    kicker: 'NO OFF',
+    kicker: 'Ingressos+',
     excerpt: 'Nota mínima, volume de avaliações e integridade: os critérios do selo das melhores festas.',
     cover: '/images/crowd-gold.jpg',
-    author: 'Redação NO OFF',
+    author: 'Redação Ingressos+',
     date: '2026-09-12',
     readMinutes: 4,
     body: [
@@ -94,7 +94,7 @@ export const ARTICLES: Article[] = [
     kicker: 'Tendência',
     excerpt: 'Festas de fim de tarde e pores do sol: a nova primeira etapa da noite.',
     cover: '/images/rooftop-party.jpg',
-    author: 'Redação NO OFF',
+    author: 'Redação Ingressos+',
     date: '2026-08-30',
     readMinutes: 5,
     body: [

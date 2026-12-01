@@ -85,6 +85,10 @@ export interface DataService {
   getUserStats(userId: string): Promise<UserStats>;
   uploadImage(file: File, bucket: ImageBucket): Promise<string>;
 
+  // ---- prova social
+  /** Compradores distintos com pedido pago (somente o número agregado). null = indisponível. */
+  getBuyersCount(): Promise<number | null>;
+
   // ---- newsletter
   subscribeNewsletter(email: string): Promise<'created' | 'exists'>;
 

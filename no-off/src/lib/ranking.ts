@@ -1,5 +1,5 @@
 /**
- * NO OFF — motor de classificação.
+ * Ingressos+ — motor de classificação.
  *
  * Princípios:
  *  1. Média bayesiana: estabelecimentos com poucas avaliações são puxados

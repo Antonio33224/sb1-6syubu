@@ -1,41 +1,95 @@
 import Link from 'next/link';
-import { Ticket } from 'lucide-react';
+import { clsx } from 'clsx';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { Photo } from '@/components/ui/Photo';
 import { FavoriteButton } from '@/components/actions/Actions';
 import { formatBRL, formatEventDate } from '@/lib/format';
-import { HIDDEN_TEXT, priceLabel } from '@/lib/public-events';
+import { HIDDEN_TEXT, salesBadge } from '@/lib/public-events';
 import type { EventWithVenue } from '@/types';
 
-export function EventCard({ event }: { event: EventWithVenue }) {
+/** Preço "A partir de" — sempre do banco (menor lote ativo, via view); oculto → "Em breve". */
+function priceParts(e: EventWithVenue): { label: string | null; value: string } | null {
+  if (e.hidden?.price) return { label: 'Preço', value: HIDDEN_TEXT.price };
+  if (e.ticket_price === null || e.ticket_price === undefined) return null;
+  if (e.ticket_price === 0) return { label: null, value: 'Gratuito' };
+  return { label: 'A partir de', value: formatBRL(e.ticket_price) };
+}
+
+export function EventCard({ event, className, priority }: { event: EventWithVenue; className?: string; priority?: boolean }) {
   const d = formatEventDate(event.event_date);
-  const price = priceLabel(event, formatBRL) ?? (event.has_tickets ? 'Ingressos' : formatBRL(event.ticket_price));
+  const price = priceParts(event);
+  const badge = salesBadge(event);
+  const city = event.city || event.venue.city;
+  const state = event.state || event.venue.state;
+  const place = [city, state].filter(Boolean).join(', ');
+  const soldOut = event.sales_state === 'sold_out' || event.sales_state === 'ended';
+  const name = event.hidden?.name ? HIDDEN_TEXT.name : event.name;
+
   return (
-    <Link href={`/eventos/${event.slug}`} className="group relative block overflow-hidden rounded-card border border-line bg-panel">
-      <div className="relative aspect-[16/10] overflow-hidden">
-        <Photo src={event.cover_image} alt={event.hidden?.name ? HIDDEN_TEXT.name : event.name} />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-ink/20" />
-        <div className="absolute left-4 top-4 rounded-sm bg-ink/80 px-3 py-2 text-center backdrop-blur-sm">
-          <p className="font-display text-[22px] font-extrabold leading-none">{d.day}</p>
-          <p className="mt-1 text-[9px] font-bold tracking-nav text-red-bright">{d.month}</p>
+    <article className={clsx('group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-panel shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/45 hover:shadow-glow', className)}>
+      <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[5/6]">
+        <Photo src={event.cover_image} alt={name} priority={priority} className={clsx(soldOut && 'opacity-60 grayscale-[40%]')} />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-panel via-panel/10 to-ink/30" />
+
+        {/* Data em destaque */}
+        <div className="absolute left-3 top-3 min-w-[58px] rounded-2xl border border-white/10 bg-ink/70 px-3 py-2 text-center backdrop-blur-md">
+          <p className="font-display text-[22px] font-extrabold leading-none tracking-[-0.03em]">{d.day}</p>
+          <p className="mt-1 text-[11px] font-extrabold tracking-[0.12em] text-brand-bright">{d.month}</p>
         </div>
-        {event.has_tickets && (
-          <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-sm bg-red px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-bone">
-            <Ticket className="h-3 w-3" /> Ingressos NO OFF
-          </span>
+
+        <FavoriteButton eventId={event.id} variant="icon" className="absolute right-3 top-3 z-10" />
+
+        {badge && (
+          <span className={clsx('absolute bottom-3 left-3', badge.tone === 'brand' ? 'badge-brand' : 'badge-muted')}>{badge.label}</span>
         )}
-        <FavoriteButton eventId={event.id} variant="icon" className="absolute right-4 top-4" />
       </div>
-      <div className="p-5">
-        <p className="text-[10px] font-semibold uppercase tracking-nav text-mute">
-          {d.weekday} · {event.start_time} · {event.city ?? event.venue.city}
-        </p>
-        <h3 className="mt-2 font-display text-[17px] font-bold uppercase leading-tight tracking-tight transition-colors group-hover:text-red-bright">{event.name}</h3>
-        <p className="mt-2 truncate text-[12px] text-mute">{event.dj_names.join(' · ')}</p>
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
-          <span className="truncate text-[12px] text-bone/80">{event.venue.name}</span>
-          <span className="shrink-0 font-display text-[14px] font-bold text-red-bright">{price}</span>
+
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="line-clamp-2 font-display text-[18px] font-extrabold leading-[1.2] tracking-[-0.02em]">
+          <Link href={`/eventos/${event.slug}`} className="after:absolute after:inset-0 after:content-[''] focus:outline-none">
+            {name}
+          </Link>
+        </h3>
+        {place && (
+          <p className="mt-1.5 flex items-center gap-1.5 truncate text-[13px] text-mute">
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
+            {place}
+          </p>
+        )}
+
+        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+          <div className="min-w-0">
+            {price ? (
+              <>
+                {price.label && <p className="text-[12px] text-mute">{price.label}</p>}
+                <p className={clsx('truncate font-display text-[19px] font-extrabold tracking-[-0.02em]', soldOut ? 'text-mute line-through decoration-1' : 'text-bone')}>{price.value}</p>
+              </>
+            ) : (
+              <p className="text-[13px] font-semibold text-soft">{event.start_time ? `${d.weekday.toLowerCase()} · ${event.start_time}` : 'Ver detalhes'}</p>
+            )}
+          </div>
+          <span aria-hidden="true" className="btn-round relative group-hover:shadow-glow-lg">
+            <ArrowRight className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-0.5" />
+          </span>
         </div>
       </div>
-    </Link>
+    </article>
+  );
+}
+
+/** Esqueleto do card (mesmas proporções). */
+export function EventCardSkeleton() {
+  return (
+    <div aria-hidden="true" className="overflow-hidden rounded-card border border-line bg-panel">
+      <div className="skeleton aspect-[4/5] sm:aspect-[5/6]" />
+      <div className="space-y-3 p-5">
+        <div className="skeleton h-5 w-4/5 rounded-full" />
+        <div className="skeleton h-4 w-1/2 rounded-full" />
+        <div className="flex items-end justify-between pt-3">
+          <div className="skeleton h-6 w-24 rounded-full" />
+          <div className="skeleton h-11 w-11 rounded-full" />
+        </div>
+      </div>
+    </div>
   );
 }

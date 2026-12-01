@@ -21,10 +21,10 @@ export default function ApprovedPage() {
         <div className="container-site grid items-center gap-14 py-20 sm:py-28 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="eyebrow">O selo das melhores festas</p>
-            <h1 className="mt-6 font-display text-[48px] font-extrabold uppercase leading-[0.9] tracking-tight sm:text-[84px]">
+            <h1 className="mt-6 font-display text-[48px] font-extrabold leading-[0.9] tracking-[-0.03em] sm:text-[84px]">
               Selo
               <br />
-              <span className="text-red-bright">Approved.</span>
+              <span className="text-brand-bright">Approved.</span>
             </h1>
             <p className="mt-8 max-w-lg text-[16px] leading-relaxed text-mute">
               Um selo que não se compra. Ele é concedido e retirado automaticamente pelo sistema, com base nas avaliações da comunidade.
@@ -45,7 +45,7 @@ export default function ApprovedPage() {
             { k: s ? `${Math.round(s.approved_max_flag_ratio * 100)}%` : '—', l: 'Limite de sinais', d: 'Máximo de avaliações denunciadas ou removidas — sem indícios relevantes de manipulação.' },
           ].map((c) => (
             <div key={c.l} className="bg-ink p-8">
-              <p className="font-display text-[56px] font-extrabold leading-none text-red-bright">{c.k}</p>
+              <p className="font-display text-[56px] font-extrabold leading-none text-brand-bright">{c.k}</p>
               <p className="mt-4 text-[11px] font-bold uppercase tracking-nav">{c.l}</p>
               <p className="mt-2 text-[13px] text-mute">{c.d}</p>
             </div>

@@ -109,7 +109,7 @@ function AuditInner() {
                 <span className="text-[12px] text-mute">{dateTime(e.created_at)}</span>
                 <div>
                   <p className="flex flex-wrap items-center gap-2">
-                    {e.severity !== 'info' && <ShieldAlert className={clsx('h-4 w-4', e.severity === 'critical' ? 'text-bone' : 'text-red-bright')} aria-label={e.severity === 'critical' ? 'Crítico' : 'Atenção'} />}
+                    {e.severity !== 'info' && <ShieldAlert className={clsx('h-4 w-4', e.severity === 'critical' ? 'text-bone' : 'text-brand-bright')} aria-label={e.severity === 'critical' ? 'Crítico' : 'Atenção'} />}
                     <span className="text-bone">{ACTION_LABEL[e.action] ?? e.action}</span>
                     <span className="text-mute">· {e.actor ? `@${e.actor.username}` : 'sistema'}</span>
                   </p>
@@ -210,7 +210,7 @@ function SecurityInner() {
           </dl>
           {!data.smtp_configured && (
             <p className="mt-5 flex gap-2 rounded-card border border-line px-4 py-3 text-[12px] text-mute">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-red-bright" aria-hidden />
+              <AlertTriangle className="h-4 w-4 shrink-0 text-brand-bright" aria-hidden />
               Defina SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS e EMAIL_FROM no servidor para enviar e-mails. Enquanto isso, os alertas ficam registrados na aba Auditoria.
             </p>
           )}

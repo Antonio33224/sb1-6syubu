@@ -42,8 +42,8 @@ export default function RetrospectivaPage() {
       <section className="border-b border-line">
         <div className="container-site py-14 sm:py-20">
           <p className="eyebrow">Minha retrospectiva</p>
-          <h1 className="mt-6 font-display text-[48px] font-extrabold uppercase leading-[0.88] tracking-tight sm:text-[96px]">
-            Minha noite<br /><span className="text-red-bright">em {current}.</span>
+          <h1 className="mt-6 font-display text-[48px] font-extrabold leading-[0.88] tracking-[-0.03em] sm:text-[96px]">
+            Minha noite<br /><span className="text-brand-bright">em {current}.</span>
           </h1>
           {years.length > 1 && (
             <div className="mt-8 flex flex-wrap gap-2">
@@ -71,7 +71,7 @@ export default function RetrospectivaPage() {
 function Big({ n, label }: { n: number; label: string }) {
   return (
     <div className="bg-ink p-6 sm:p-8">
-      <p className="font-display text-[44px] font-extrabold leading-none text-red-bright sm:text-[60px]">{n}</p>
+      <p className="font-display text-[44px] font-extrabold leading-none text-brand-bright sm:text-[60px]">{n}</p>
       <p className="mt-3 text-[10px] font-semibold uppercase tracking-nav text-mute">{label}</p>
     </div>
   );

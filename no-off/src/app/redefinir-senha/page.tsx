@@ -39,10 +39,12 @@ function ResetForm() {
   };
 
   return (
-    <section className="container-site flex min-h-[70vh] items-center py-16">
-      <form onSubmit={submit} className="flex w-full max-w-md flex-col gap-5">
-        <p className="eyebrow">Conta</p>
-        <h1 className="font-display text-[40px] font-extrabold uppercase leading-[0.95] tracking-tight">Nova senha.</h1>
+    <section className="relative isolate overflow-hidden">
+      <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-0 -z-10" />
+      <div className="container-site flex min-h-[70vh] items-center justify-center py-16">
+      <form onSubmit={submit} className="card flex w-full max-w-md flex-col gap-5 p-6 sm:p-9">
+        <p className="eyebrow-brand">Conta</p>
+        <h1 className="font-display text-[32px] font-extrabold leading-[1.05] tracking-[-0.035em]">Crie uma nova senha</h1>
         <div>
           <label htmlFor="pw" className="field-label">Nova senha</label>
           <input id="pw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="field" minLength={8} required autoComplete="new-password" />
@@ -54,6 +56,7 @@ function ResetForm() {
         <FieldError message={error} />
         <button disabled={busy} className="btn-primary w-full">{busy ? 'Salvando…' : 'Salvar nova senha'}</button>
       </form>
+      </div>
     </section>
   );
 }

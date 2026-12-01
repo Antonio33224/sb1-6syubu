@@ -58,6 +58,7 @@ function allRoutes(deps: AdminDeps): [string, (r: Request) => Promise<Response>,
     ['GET events', events.GET, req('/api/admin/events')],
     ['PATCH event visibility', (r) => events.PATCH(r, UUID), req(`/api/admin/events/${UUID}`, 'PATCH', VIS)],
     ['PATCH event status', (r) => events.PATCH(r, UUID), req(`/api/admin/events/${UUID}`, 'PATCH', { action: 'status', status: 'suspended' })],
+    ['PATCH event featured', (r) => events.PATCH(r, UUID), req(`/api/admin/events/${UUID}`, 'PATCH', { action: 'featured', featured: true, order: 0 })],
     ['GET producers', producers.GET, req('/api/admin/producers')],
     ['PATCH producers', producers.PATCH, req('/api/admin/producers', 'PATCH', { user_id: UUID, suspended: true })],
     ['GET sales', createAdminSalesHandler(deps), req('/api/admin/sales')],
@@ -120,6 +121,25 @@ test('super admin: entradas inválidas → 400 sem chamar o banco', async () => 
   }
   assert.equal((await h.PATCH(req('/api/admin/events/x', 'PATCH', VIS), 'nao-uuid')).status, 404);
   assert.ok(!fake.rpcCalls.some(([n]) => n === 'admin_set_event_visibility'));
+});
+
+test('super admin: destaque da Home passa pela função auditada admin_set_event_featured', async () => {
+  const { fake, deps } = setup({ superAdmin: true, rpcs: { admin_set_event_featured: () => ({ data: null, error: null }) } });
+  const h = createAdminEventsHandlers(deps);
+  const res = await h.PATCH(req(`/api/admin/events/${UUID}`, 'PATCH', { action: 'featured', featured: true, order: 2 }), UUID);
+  assert.equal(res.status, 200);
+  const [name, args] = fake.rpcCalls.at(-1)!;
+  assert.equal(name, 'admin_set_event_featured');
+  assert.deepEqual(args, { p_event: UUID, p_featured: true, p_order: 2 });
+  assert.deepEqual(fake.writes(), [], 'nada é gravado direto nas tabelas');
+
+  // Ordem padrão 0 e entradas inválidas.
+  await h.PATCH(req(`/api/admin/events/${UUID}`, 'PATCH', { action: 'featured', featured: false }), UUID);
+  assert.deepEqual(fake.rpcCalls.at(-1)![1], { p_event: UUID, p_featured: false, p_order: 0 });
+  for (const bad of [{ action: 'featured' }, { action: 'featured', featured: 'sim' }, { action: 'featured', featured: true, order: -1 }, { action: 'featured', featured: true, order: 1000 }, { action: 'featured', featured: true, order: 1.5 }]) {
+    assert.equal((await h.PATCH(req(`/api/admin/events/${UUID}`, 'PATCH', bad), UUID)).status, 400, JSON.stringify(bad));
+  }
+  assert.equal(fake.rpcCalls.filter(([n]) => n === 'admin_set_event_featured').length, 2, 'entradas inválidas não chamam a função');
 });
 
 test('super admin: suspender produtor — mensagem segura do banco vira 400', async () => {

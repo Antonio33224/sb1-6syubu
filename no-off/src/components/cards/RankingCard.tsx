@@ -26,12 +26,12 @@ export function RankingCard({ row, priority }: { row: RankingRow; priority?: boo
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
         <div className="min-w-0">
-          <h3 className="font-display text-[20px] font-extrabold uppercase leading-[1.02] tracking-tight sm:text-[22px]">{venue.name}</h3>
+          <h3 className="font-display text-[20px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[22px]">{venue.name}</h3>
           <p className="mt-2 text-[11px] text-bone/60">{stats.review_count.toLocaleString('pt-BR')} avaliações</p>
         </div>
         <Score value={stats.avg_rating} size="md" />
       </div>
-      <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-red transition-transform duration-700 group-hover:scale-x-100" />
+      <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-brand transition-transform duration-700 group-hover:scale-x-100" />
     </Link>
   );
 }

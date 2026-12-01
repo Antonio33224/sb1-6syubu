@@ -22,7 +22,7 @@ export function ReviewCard({ item, showVenue = true }: { item: ReviewWithMeta; s
           <Photo src={venue.cover_image} alt={venue.name} />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-4">
-            <p className="font-display text-[15px] font-bold uppercase leading-tight tracking-tight transition-colors group-hover:text-red-bright">{venue.name}</p>
+            <p className="font-display text-[15px] font-bold leading-tight tracking-[-0.03em] transition-colors group-hover:text-brand-bright">{venue.name}</p>
             <p className="mt-1 text-[10px] font-semibold uppercase tracking-nav text-bone/70">{venue.city}</p>
           </div>
         </Link>
@@ -32,7 +32,7 @@ export function ReviewCard({ item, showVenue = true }: { item: ReviewWithMeta; s
           <Link href={`/u/${author.username}`} className="group flex min-w-0 items-center gap-3">
             <Avatar profile={author} size={38} />
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold transition-colors group-hover:text-red-bright">{author.full_name || author.username}</p>
+              <p className="truncate text-sm font-semibold transition-colors group-hover:text-brand-bright">{author.full_name || author.username}</p>
               <p className="text-[11px] text-mute">
                 @{author.username} · <time dateTime={review.created_at} title={formatDate(review.created_at)}>{timeAgo(review.created_at)}</time>
                 {edited && ' · editada'}
@@ -46,7 +46,7 @@ export function ReviewCard({ item, showVenue = true }: { item: ReviewWithMeta; s
           <p className="mt-4 text-[14px] leading-relaxed text-bone/85">
             {long && !expanded ? `${review.comment.slice(0, 220).trimEnd()}…` : review.comment}
             {long && (
-              <button onClick={() => setExpanded((v) => !v)} className="ml-2 text-[12px] font-semibold text-red-bright">
+              <button onClick={() => setExpanded((v) => !v)} className="ml-2 text-[12px] font-semibold text-brand-bright">
                 {expanded ? 'menos' : 'ler mais'}
               </button>
             )}

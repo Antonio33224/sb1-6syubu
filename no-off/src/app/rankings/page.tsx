@@ -65,7 +65,7 @@ export default function RankingsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Classificação NO OFF"
+        eyebrow="Classificação Ingressos+"
         title={<>The night<br />rankings.</>}
         subtitle="As melhores experiências noturnas, classificadas por quem vive a noite."
         image="/images/stage-glow.jpg"
@@ -106,7 +106,7 @@ export default function RankingsPage() {
         <p className="mt-6 text-[12px] leading-relaxed text-mute">
           {CATEGORY_HINT[category] ??
             'Posição calculada por média bayesiana ponderada por recência e confiabilidade — não apenas pela maior média.'}{' '}
-          <Link href="/editorial/como-calculamos-os-rankings" className="text-bone underline decoration-line underline-offset-4 hover:text-red-bright">
+          <Link href="/editorial/como-calculamos-os-rankings" className="text-bone underline decoration-line underline-offset-4 hover:text-brand-bright">
             Como calculamos
           </Link>
         </p>
@@ -151,13 +151,13 @@ function RankingListItem({ row, index, period }: { row: RankingRow; index: numbe
         </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="truncate font-display text-[17px] font-bold uppercase tracking-tight transition-colors group-hover:text-red-bright sm:text-[21px]">{venue.name}</h3>
+            <h3 className="truncate font-display text-[17px] font-bold tracking-[-0.03em] transition-colors group-hover:text-brand-bright sm:text-[21px]">{venue.name}</h3>
             {venue.approved && <ApprovedBadge compact className="hidden sm:inline-flex" />}
           </div>
           <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-nav text-mute">
             {CATEGORY_LABEL[venue.category]} · {venue.neighborhood} · {venue.city}
           </p>
-          <p className="mt-2 text-[11px] font-semibold text-red-bright">
+          <p className="mt-2 text-[11px] font-semibold text-brand-bright">
             {hasAvgPrice(venue) ? (
               <>Média {brl(venue.avg_price)} <span className="font-normal text-mute">/pessoa</span></>
             ) : (
@@ -178,7 +178,7 @@ function RankingListItem({ row, index, period }: { row: RankingRow; index: numbe
 }
 
 function ChangeIndicator({ change }: { change: number | null }) {
-  if (change === null) return <span className="mt-1.5 text-[9px] font-bold uppercase tracking-nav text-red-bright">Novo</span>;
+  if (change === null) return <span className="mt-1.5 text-[9px] font-bold uppercase tracking-nav text-brand-bright">Novo</span>;
   if (change === 0)
     return (
       <span className="mt-1.5 inline-flex items-center text-mute" title="Sem variação na semana">
@@ -187,7 +187,7 @@ function ChangeIndicator({ change }: { change: number | null }) {
     );
   const up = change > 0;
   return (
-    <span className={`mt-1.5 inline-flex items-center gap-0.5 text-[10px] font-bold ${up ? 'text-red-bright' : 'text-mute'}`} title={`${up ? 'Subiu' : 'Caiu'} ${Math.abs(change)} posições em 7 dias`}>
+    <span className={`mt-1.5 inline-flex items-center gap-0.5 text-[10px] font-bold ${up ? 'text-brand-bright' : 'text-mute'}`} title={`${up ? 'Subiu' : 'Caiu'} ${Math.abs(change)} posições em 7 dias`}>
       {up ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
       {Math.abs(change)}
     </span>

@@ -6,7 +6,7 @@ export const revalidate = 3600;
 /** Sitemap: só festas da view pública (ocultas, suspensas e rascunhos nunca entram). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
-  const fixed = ['', '/eventos', '/rankings', '/reviews', '/descobrir', '/editorial', '/approved', '/sobre', '/contato', '/termos', '/privacidade'];
+  const fixed = ['', '/eventos', '/rankings', '/reviews', '/descobrir', '/editorial', '/approved', '/sobre', '/ajuda', '/contato', '/termos', '/privacidade'];
   const { events, venues } = await listPublicSitemap().catch(() => ({ events: [], venues: [] }));
   return [
     ...fixed.map((p) => ({ url: `${site}${p}`, changeFrequency: 'daily' as const, priority: p === '' ? 1 : 0.7 })),

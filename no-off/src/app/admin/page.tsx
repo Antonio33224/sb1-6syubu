@@ -2,7 +2,27 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { clsx } from 'clsx';
-import { Download, Pencil, Plus, Trash2, Upload } from 'lucide-react';
+import {
+  Briefcase,
+  Building2,
+  CalendarDays,
+  Download,
+  Flag,
+  LayoutDashboard,
+  Mail,
+  MessageSquare,
+  Pencil,
+  Plus,
+  ScrollText,
+  Settings,
+  ShieldCheck,
+  Star,
+  Trash2,
+  Upload,
+  Users,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react';
 import { useApp, useToast } from '@/components/providers/AppProviders';
 import { Tabs, Modal, FieldError, FilterSelect } from '@/components/ui/Controls';
 import { EmptyState, PreLaunchTag, Skeleton } from '@/components/ui/States';
@@ -23,21 +43,42 @@ import { AuditAdmin, SecurityAdmin } from '@/components/admin/AccessAdmin';
 import { PlatformEventsAdmin, ProducersAdmin, SalesAdmin } from '@/components/admin/PlatformAdmin';
 
 type Tab = 'geral' | 'festas' | 'produtores' | 'vendas' | 'boates' | 'eventos' | 'usuarios' | 'avaliacoes' | 'denuncias' | 'newsletter' | 'config' | 'seguranca' | 'auditoria';
-const TABS: { value: Tab; label: string }[] = [
-  { value: 'geral', label: 'Visão geral' },
-  { value: 'festas', label: 'Festas e visibilidade' },
-  { value: 'produtores', label: 'Produtores' },
-  { value: 'vendas', label: 'Vendas' },
-  { value: 'boates', label: 'Estabelecimentos' },
-  { value: 'eventos', label: 'Agenda (cadastro)' },
-  { value: 'usuarios', label: 'Usuários' },
-  { value: 'avaliacoes', label: 'Avaliações' },
-  { value: 'denuncias', label: 'Denúncias' },
-  { value: 'newsletter', label: 'Newsletter' },
-  { value: 'config', label: 'Configurações' },
-  { value: 'seguranca', label: 'Segurança' },
-  { value: 'auditoria', label: 'Auditoria' },
+const TAB_GROUPS: { title: string; items: { value: Tab; label: string; icon: LucideIcon }[] }[] = [
+  {
+    title: 'Operação',
+    items: [
+      { value: 'geral', label: 'Visão geral', icon: LayoutDashboard },
+      { value: 'festas', label: 'Eventos e destaques', icon: Star },
+      { value: 'produtores', label: 'Produtores', icon: Briefcase },
+      { value: 'vendas', label: 'Vendas', icon: Wallet },
+    ],
+  },
+  {
+    title: 'Catálogo',
+    items: [
+      { value: 'boates', label: 'Estabelecimentos', icon: Building2 },
+      { value: 'eventos', label: 'Agenda (cadastro)', icon: CalendarDays },
+    ],
+  },
+  {
+    title: 'Comunidade',
+    items: [
+      { value: 'usuarios', label: 'Usuários', icon: Users },
+      { value: 'avaliacoes', label: 'Avaliações', icon: MessageSquare },
+      { value: 'denuncias', label: 'Denúncias', icon: Flag },
+      { value: 'newsletter', label: 'Newsletter', icon: Mail },
+    ],
+  },
+  {
+    title: 'Sistema',
+    items: [
+      { value: 'config', label: 'Configurações', icon: Settings },
+      { value: 'seguranca', label: 'Segurança', icon: ShieldCheck },
+      { value: 'auditoria', label: 'Auditoria', icon: ScrollText },
+    ],
+  },
 ];
+const TABS = TAB_GROUPS.flatMap((g) => g.items.map(({ value, label }) => ({ value, label })));
 
 export default function AdminPage() {
   const { user, authReady } = useApp();
@@ -48,22 +89,54 @@ export default function AdminPage() {
     return (
       <section className="container-site flex min-h-[60vh] flex-col items-start justify-center py-20">
         <p className="eyebrow">Acesso restrito</p>
-        <h1 className="mt-4 font-display text-[44px] font-extrabold uppercase leading-[0.95] tracking-tight">Somente<br />super admin.</h1>
+        <h1 className="mt-4 font-display text-[40px] font-extrabold leading-[1] tracking-[-0.04em]">Somente<br />super admin.</h1>
         <p className="mt-5 max-w-md text-mute">Esta área exige uma conta com papel de super admin (administrador da plataforma). As permissões também são verificadas no servidor (RLS).</p>
         <Link href={user ? '/' : '/entrar?next=/admin'} className="btn-outline mt-8">{user ? 'Voltar ao início' : 'Entrar'}</Link>
       </section>
     );
 
   return (
-    <section className="container-site py-12 sm:py-16">
+    <section className="container-site py-10 sm:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Painel administrativo</p>
-          <h1 className="mt-3 font-display text-[36px] font-extrabold uppercase leading-none tracking-tight sm:text-[48px]">Backstage.</h1>
+          <p className="eyebrow-brand">Painel administrativo</p>
+          <h1 className="mt-3 font-display text-[32px] font-extrabold leading-none tracking-[-0.035em] sm:text-[42px]">Backstage</h1>
         </div>
+        <Link href="/" className="btn-ghost btn-sm">Ver site</Link>
       </div>
-      <Tabs className="mt-10" value={tab} onChange={setTab} items={TABS} />
-      <div className="mt-10">
+      <Tabs className="mt-8 lg:hidden" value={tab} onChange={setTab} items={TABS} />
+      <div className="mt-8 grid gap-8 lg:grid-cols-[232px_minmax(0,1fr)]">
+        <nav aria-label="Seções do painel" className="hidden lg:block">
+          <div className="card sticky top-24 flex flex-col gap-5 p-3">
+            {TAB_GROUPS.map((g) => (
+              <div key={g.title}>
+                <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-nav text-mute">{g.title}</p>
+                <ul className="flex flex-col gap-0.5">
+                  {g.items.map((i) => {
+                    const Icon = i.icon;
+                    const active = tab === i.value;
+                    return (
+                      <li key={i.value}>
+                        <button
+                          onClick={() => setTab(i.value)}
+                          aria-current={active ? 'page' : undefined}
+                          className={clsx(
+                            'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold transition-colors',
+                            active ? 'bg-brand text-bone shadow-glow' : 'text-soft hover:bg-panel-2 hover:text-bone',
+                          )}
+                        >
+                          <Icon className={clsx('h-4 w-4', active ? 'text-bone' : 'text-mute')} />
+                          {i.label}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </nav>
+      <div className="min-w-0">
         {tab === 'geral' && <Overview />}
         {tab === 'festas' && <PlatformEventsAdmin />}
         {tab === 'produtores' && <ProducersAdmin />}
@@ -78,6 +151,7 @@ export default function AdminPage() {
         {tab === 'newsletter' && <NewsletterAdmin />}
         {tab === 'config' && <SettingsAdmin />}
       </div>
+      </div>
     </section>
   );
 }
@@ -91,7 +165,7 @@ function Overview() {
   const max = Math.max(1, ...m.popular.map((p) => p.review_count));
   return (
     <div className="flex flex-col gap-10">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {[
           ['Usuários', m.users],
           ['Estabelecimentos', m.venues],
@@ -100,8 +174,8 @@ function Overview() {
           ['Média geral', m.avg_rating.toFixed(1)],
           ['Denúncias pendentes', m.pending_reports],
         ].map(([l, v]) => (
-          <div key={l} className="bg-ink p-6">
-            <p className="font-display text-[36px] font-extrabold leading-none text-red-bright">{typeof v === 'number' ? v.toLocaleString('pt-BR') : v}</p>
+          <div key={l} className="card surface-glow p-5">
+            <p className="font-display text-[30px] font-extrabold leading-none tracking-[-0.03em]">{typeof v === 'number' ? v.toLocaleString('pt-BR') : v}</p>
             <p className="mt-3 text-[10px] font-semibold uppercase tracking-nav text-mute">{l}</p>
           </div>
         ))}
@@ -111,9 +185,9 @@ function Overview() {
         <ul className="flex flex-col gap-4">
           {m.popular.map((p) => (
             <li key={p.venue.id} className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 sm:grid-cols-[220px_1fr_120px]">
-              <Link href={`/boates/${p.venue.slug}`} className="truncate text-[13px] font-semibold hover:text-red-bright">{p.venue.name}</Link>
+              <Link href={`/boates/${p.venue.slug}`} className="truncate text-[13px] font-semibold hover:text-brand-bright">{p.venue.name}</Link>
               <span className="order-last col-span-2 h-[4px] overflow-hidden rounded-full bg-line sm:order-none sm:col-span-1">
-                <span className="block h-full bg-red" style={{ width: `${(p.review_count / max) * 100}%` }} />
+                <span className="block h-full bg-brand" style={{ width: `${(p.review_count / max) * 100}%` }} />
               </span>
               <span className="text-right text-[12px] text-mute">{p.review_count} · <span className="font-semibold text-bone">{p.avg_rating.toFixed(1)}</span></span>
             </li>
@@ -154,7 +228,7 @@ function VenuesAdmin() {
         <button onClick={() => setEditing({ ...EMPTY_VENUE })} className="btn-primary btn-sm"><Plus className="h-3.5 w-3.5" /> Cadastrar</button>
       </div>
       {!payload ? <Skeleton className="h-64" /> : (
-        <div className="overflow-x-auto rounded-card border border-line">
+        <div className="card overflow-x-auto">
           <table className="w-full min-w-[860px] text-left text-[13px]">
             <thead className="border-b border-line text-[10px] uppercase tracking-nav text-mute">
               <tr><th className="p-4">Nome</th><th className="p-4">Categoria</th><th className="p-4">Cidade</th><th className="p-4">Média R$</th><th className="p-4">Nota</th><th className="p-4">Aval.</th><th className="p-4">Selo</th><th className="p-4" /></tr>
@@ -165,18 +239,18 @@ function VenuesAdmin() {
                   <td className="p-4">
                     <div className="flex items-center gap-3">
                       <div className="h-10 w-14 shrink-0 overflow-hidden rounded-[3px]"><Photo src={v.cover_image} alt="" zoom={false} /></div>
-                      <Link href={`/boates/${v.slug}`} className="font-semibold hover:text-red-bright">{v.name}</Link>
+                      <Link href={`/boates/${v.slug}`} className="font-semibold hover:text-brand-bright">{v.name}</Link>
                       {v.is_demo && <span className="text-[9px] uppercase tracking-nav text-mute">demo</span>}
                     </div>
                   </td>
                   <td className="p-4 text-mute">{CATEGORY_LABEL[v.category]}</td>
                   <td className="p-4 text-mute">{v.city}/{v.state}</td>
                   <td className="p-4">
-                    {hasAvgPrice(v) ? <span className="font-display font-bold text-red-bright">{brl(v.avg_price)}</span> : <button onClick={() => setEditing(v)} className="text-[11px] text-mute underline decoration-line underline-offset-4 hover:text-bone">Informar</button>}
+                    {hasAvgPrice(v) ? <span className="font-display font-bold text-brand-bright">{brl(v.avg_price)}</span> : <button onClick={() => setEditing(v)} className="text-[11px] text-mute underline decoration-line underline-offset-4 hover:text-bone">Informar</button>}
                   </td>
                   <td className="p-4"><Score value={payload.stats[v.id]?.review_count ? payload.stats[v.id]!.avg_rating : null} size="xs" showMax={false} /></td>
                   <td className="p-4 text-mute">{payload.stats[v.id]?.review_count ?? 0}</td>
-                  <td className="p-4 text-[11px]">{v.approved ? <span className="text-red-bright">Approved</span> : <span className="text-mute">—</span>}</td>
+                  <td className="p-4 text-[11px]">{v.approved ? <span className="text-brand-bright">Approved</span> : <span className="text-mute">—</span>}</td>
                   <td className="p-4">
                     <div className="flex justify-end gap-2">
                       <button onClick={() => setEditing(v)} className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-mute hover:text-bone" aria-label={`Editar ${v.name}`}><Pencil className="h-3.5 w-3.5" /></button>
@@ -258,8 +332,8 @@ function VenueForm({ initial, onClose }: { initial: Partial<Venue>; onClose: () 
             <label className="btn-ghost btn-sm h-12 cursor-pointer whitespace-nowrap">Enviar<input type="file" accept="image/*" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} /></label>
           </div>
         </Field>
-        <fieldset className="rounded-card border border-red/30 bg-red-soft p-4 sm:col-span-2 sm:p-5">
-          <legend className="px-2 text-[10px] font-extrabold uppercase tracking-wide2 text-red-bright">Média de preços (R$)</legend>
+        <fieldset className="rounded-card border border-brand/30 bg-brand-soft p-4 sm:col-span-2 sm:p-5">
+          <legend className="px-2 text-[10px] font-extrabold uppercase tracking-wide2 text-brand-bright">Média de preços (R$)</legend>
           <p className="mb-4 text-[11px] leading-relaxed text-mute">
             Deixe em branco o que não for confirmado — a página mostrará “não informado”, nunca um valor estimado automaticamente.
           </p>
@@ -315,7 +389,7 @@ function VenueForm({ initial, onClose }: { initial: Partial<Venue>; onClose: () 
           </div>
         </fieldset>
         <label className="flex cursor-pointer items-start gap-3 rounded-card border border-line p-4 sm:col-span-2">
-          <input type="checkbox" className="mt-1 accent-[#E10600]" checked={!!v.is_indicated} onChange={(e) => set('is_indicated', e.target.checked)} />
+          <input type="checkbox" className="mt-1 accent-brand-vivid" checked={!!v.is_indicated} onChange={(e) => set('is_indicated', e.target.checked)} />
           <span>
             <span className="text-[13px] font-semibold">Exibir como INDICADO</span>
             <span className="mt-1 block text-[11px] text-mute">Card de curadoria visível para todos, sempre com o rótulo “Indicado”. Não altera notas nem posições nos rankings.</span>
@@ -414,7 +488,7 @@ function EventsAdmin() {
         Cadastro editorial da agenda (todas as festas, inclusive as dos produtores). Visibilidade, suspensão e vendas ficam na aba “Festas e visibilidade”. Os eventos dos próximos 7 dias aparecem automaticamente em “Atrações da semana” na página da casa e na home.
       </p>
       {!payload ? <Skeleton className="h-64" /> : list.length === 0 ? <EmptyState title="Sem eventos" text="Nenhum evento para estes filtros." /> : (
-        <div className="overflow-x-auto rounded-card border border-line">
+        <div className="card overflow-x-auto">
           <table className="w-full min-w-[820px] text-left text-[13px]">
             <thead className="border-b border-line text-[10px] uppercase tracking-nav text-mute">
               <tr><th className="p-4">Data</th><th className="p-4">Evento</th><th className="p-4">DJs / artistas</th><th className="p-4">Local</th><th className="p-4">Preço</th><th className="p-4" /></tr>
@@ -426,7 +500,7 @@ function EventsAdmin() {
                   <td className="p-4">
                     <div className="flex items-center gap-3">
                       <div className="h-10 w-14 shrink-0 overflow-hidden rounded-[3px]"><Photo src={e.cover_image} alt="" zoom={false} /></div>
-                      <Link href={`/eventos/${e.slug}`} className="font-semibold hover:text-red-bright">{e.name}</Link>
+                      <Link href={`/eventos/${e.slug}`} className="font-semibold hover:text-brand-bright">{e.name}</Link>
                     </div>
                   </td>
                   <td className="max-w-[220px] truncate p-4 text-mute">{e.dj_names.join(', ') || '—'}</td>
@@ -539,7 +613,7 @@ function UsersAdmin() {
     <div>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar usuário" className="field mb-6 max-w-sm" />
       {!users ? <Skeleton className="h-64" /> : (
-        <div className="overflow-x-auto rounded-card border border-line">
+        <div className="card overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-[13px]">
             <thead className="border-b border-line text-[10px] uppercase tracking-nav text-mute">
               <tr><th className="p-4">Usuário</th><th className="p-4">Cidade</th><th className="p-4">Avaliações</th><th className="p-4">Desde</th><th className="p-4">Papel</th></tr>
@@ -547,13 +621,13 @@ function UsersAdmin() {
             <tbody className="divide-y divide-line">
               {list.map((u) => (
                 <tr key={u.id} className="hover:bg-panel">
-                  <td className="p-4"><Link href={`/u/${u.username}`} className="flex items-center gap-3 hover:text-red-bright"><Avatar profile={u} size={30} /> <span>{u.full_name || u.username}<span className="ml-2 text-mute">@{u.username}</span></span></Link></td>
+                  <td className="p-4"><Link href={`/u/${u.username}`} className="flex items-center gap-3 hover:text-brand-bright"><Avatar profile={u} size={30} /> <span>{u.full_name || u.username}<span className="ml-2 text-mute">@{u.username}</span></span></Link></td>
                   <td className="p-4 text-mute">{u.city ?? '—'}</td>
                   <td className="p-4 text-mute">{u.review_count}</td>
                   <td className="p-4 text-mute">{formatDate(u.created_at)}</td>
                   <td className="p-4">
                     <select aria-label={`Papel de @${u.username}`} disabled={u.id === user?.id} value={u.role} onChange={(ev) => changeRole(u.id, ev.target.value as UserRole)}
-                      className={clsx('h-9 rounded-full border border-line bg-panel px-3 text-[11px] font-semibold uppercase tracking-nav', u.role !== 'comprador' && 'border-red-bright text-red-bright', u.id === user?.id && 'opacity-50')}>
+                      className={clsx('h-9 rounded-full border border-line bg-panel px-3 text-[11px] font-semibold uppercase tracking-nav', u.role !== 'comprador' && 'border-brand-bright text-brand-bright', u.id === user?.id && 'opacity-50')}>
                       {(Object.keys(ROLE_LABEL) as UserRole[]).map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
                     </select>
                   </td>
@@ -599,7 +673,7 @@ function ReviewsAdmin() {
             {list.slice(0, limit).map((r) => (
               <li key={r.review.id} className="grid gap-3 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div className="min-w-0">
-                  <p className="text-[13px]">{r.review.source === 'pre_launch' && <PreLaunchTag className="mr-2" />}<span className="font-semibold">@{r.author.username}</span> <span className="text-mute">em</span> <Link href={`/boates/${r.venue.slug}`} className="font-semibold hover:text-red-bright">{r.venue.name}</Link> <span className="ml-2 font-display font-bold text-red-bright">{r.review.overall_rating.toFixed(1)}</span></p>
+                  <p className="text-[13px]">{r.review.source === 'pre_launch' && <PreLaunchTag className="mr-2" />}<span className="font-semibold">@{r.author.username}</span> <span className="text-mute">em</span> <Link href={`/boates/${r.venue.slug}`} className="font-semibold hover:text-brand-bright">{r.venue.name}</Link> <span className="ml-2 font-display font-bold text-brand-bright">{r.review.overall_rating.toFixed(1)}</span></p>
                   <p className="mt-1 truncate text-[12px] text-mute">{r.review.comment || '(sem comentário)'}</p>
                 </div>
                 <select value={r.review.status} onChange={(e) => change(r.review.id, e.target.value as ReviewStatus)} className="field h-9 w-40 text-[12px]" aria-label="Status">
@@ -633,7 +707,7 @@ function ReviewImportPanel() {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'modelo-avaliacoes-nooff.csv';
+    a.download = 'modelo-avaliacoes-ingressos-mais.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -701,7 +775,7 @@ function ReviewImportPanel() {
         <dl className="mt-3 grid gap-2 text-[12px]">
           {TEMPLATE_GUIDE.map((g) => (
             <div key={g.column} className="grid gap-1 sm:grid-cols-[260px_1fr]">
-              <dt className="font-mono text-[11px] text-red-bright">{g.column}</dt>
+              <dt className="font-mono text-[11px] text-brand-bright">{g.column}</dt>
               <dd className="text-mute">{g.help}</dd>
             </div>
           ))}
@@ -736,7 +810,7 @@ function ReviewImportPanel() {
                         <td className="p-3 text-mute">{r.line}</td>
                         <td className="p-3">{r.author_name || r.author_username} <span className="text-mute">@{r.author_username}</span></td>
                         <td className="p-3 text-mute">{r.venue_slug}</td>
-                        <td className="p-3 font-display font-bold text-red-bright">{computeOverall(r).toFixed(1)}</td>
+                        <td className="p-3 font-display font-bold text-brand-bright">{computeOverall(r).toFixed(1)}</td>
                         <td className="max-w-[260px] truncate p-3 text-mute">{r.comment || '—'}</td>
                       </tr>
                     ))}
@@ -746,7 +820,7 @@ function ReviewImportPanel() {
             )}
             {parsed.errors.length === 0 && parsed.rows.length > 0 && (
               <label className="flex cursor-pointer items-start gap-3 rounded-card border border-line p-4">
-                <input type="checkbox" className="mt-1 accent-[#E10600]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                <input type="checkbox" className="mt-1 accent-brand-vivid" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
                 <span className="text-[12px] leading-relaxed text-mute">
                   Confirmo que estas avaliações foram escritas por pessoas reais, que autorizaram a publicação com o nome/apelido indicado.
                 </span>
@@ -790,7 +864,7 @@ function ReportsAdmin() {
         <li key={report.id} className={clsx('card p-5 sm:p-6', report.status !== 'pending' && 'opacity-60')}>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-nav text-red-bright">{report.status === 'pending' ? 'Pendente' : report.status === 'upheld' ? 'Procedente' : 'Descartada'}</p>
+              <p className="text-[10px] font-bold uppercase tracking-nav text-brand-bright">{report.status === 'pending' ? 'Pendente' : report.status === 'upheld' ? 'Procedente' : 'Descartada'}</p>
               <p className="mt-2 text-[13px]">Motivo: <span className="text-bone">{report.reason}</span></p>
               <p className="mt-1 text-[11px] text-mute">Por @{reporter?.username ?? '—'} · {formatDate(report.created_at)}</p>
             </div>
@@ -803,7 +877,7 @@ function ReportsAdmin() {
           </div>
           {review && (
             <div className="mt-4 rounded-card border border-line p-4">
-              <p className="text-[12px] text-mute">@{author?.username} em <span className="text-bone">{venue?.name}</span> · nota <span className="text-red-bright">{review.overall_rating.toFixed(1)}</span> · status {review.status}</p>
+              <p className="text-[12px] text-mute">@{author?.username} em <span className="text-bone">{venue?.name}</span> · nota <span className="text-brand-bright">{review.overall_rating.toFixed(1)}</span> · status {review.status}</p>
               <p className="mt-2 text-[13px] text-bone/85">{review.comment || '(sem comentário)'}</p>
             </div>
           )}
@@ -823,7 +897,7 @@ function NewsletterAdmin() {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'newsletter-nooff.csv';
+    a.download = 'newsletter-ingressos-mais.csv';
     a.click();
     URL.revokeObjectURL(url);
   };

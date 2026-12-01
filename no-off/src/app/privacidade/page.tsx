@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { StaticPage } from '@/components/layout/StaticPage';
+import { SUPPORT_EMAIL } from '@/lib/brand';
 
-export const metadata: Metadata = { title: 'Privacidade' };
+export const metadata: Metadata = { title: 'Política de Privacidade' };
 
 export default function PrivacidadePage() {
   return (
@@ -27,7 +28,7 @@ export default function PrivacidadePage() {
       <h2>Newsletter</h2>
       <p>O e-mail informado na newsletter é usado apenas para o envio de agenda, rankings e novidades. Você pode pedir a remoção a qualquer momento.</p>
       <h2>Seus direitos</h2>
-      <p>Você pode acessar, corrigir e excluir seus dados (respeitados os prazos legais de guarda de registros fiscais). Solicitações: privacidade@nooff.com.br.</p>
+      <p>Você pode acessar, corrigir e excluir seus dados (respeitados os prazos legais de guarda de registros fiscais). Solicitações: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
     </StaticPage>
   );
 }

@@ -29,7 +29,7 @@ export default function TermosPage() {
       <h2>6. Avaliações</h2>
       <p>Cada pessoa mantém uma avaliação ativa por estabelecimento. Avaliações devem refletir experiências reais. Conteúdo ofensivo, spam, avaliações pagas ou de concorrentes podem ser ocultados pela moderação.</p>
       <h2>7. Estabelecimentos</h2>
-      <p>Estabelecimentos não podem alterar ou remover avaliações legítimas. Correções de cadastro são feitas pela equipe NO OFF.</p>
+      <p>Estabelecimentos não podem alterar ou remover avaliações legítimas. Correções de cadastro são feitas pela equipe Ingressos+.</p>
       <h2>8. Selo Approved</h2>
       <p>O selo é concedido automaticamente por critérios públicos e pode ser retirado a qualquer momento se os critérios deixarem de ser atendidos.</p>
     </StaticPage>

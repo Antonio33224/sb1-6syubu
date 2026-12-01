@@ -172,6 +172,8 @@ export const adminApi = {
   setVisibility: (id: string, v: VisibilityInput) => api<{ ok: true }>('PATCH', `/api/admin/events/${id}`, { action: 'visibility', ...v }),
   setEventStatus: (id: string, status: 'draft' | 'published' | 'cancelled' | 'suspended', reason = '') =>
     api<{ ok: true }>('PATCH', `/api/admin/events/${id}`, { action: 'status', status, reason }),
+  /** Destaque da Home (migração 0009). order: menor aparece primeiro no banner. */
+  setFeatured: (id: string, featured: boolean, order = 0) => api<{ ok: true }>('PATCH', `/api/admin/events/${id}`, { action: 'featured', featured, order }),
 
   producers: () => api<{ producers: AdminProducerRow[] }>('GET', '/api/admin/producers').then((r) => r.producers),
   setSuspended: (userId: string, suspended: boolean, reason = '') => api<{ ok: true }>('PATCH', '/api/admin/producers', { user_id: userId, suspended, reason }),

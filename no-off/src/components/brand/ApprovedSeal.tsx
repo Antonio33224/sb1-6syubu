@@ -12,7 +12,7 @@ function rosettePath(cx: number, cy: number, outer: number, inner: number, point
 
 const ROSETTE = rosettePath(50, 50, 47, 42.5, 24);
 
-/** Símbolo gráfico NO OFF — selo minimalista (roseta + check). */
+/** Símbolo gráfico Ingressos+ — selo minimalista (roseta + check). */
 export function BrandMark({ className, strokeWidth = 1.6 }: { className?: string; strokeWidth?: number }) {
   return (
     <svg viewBox="0 0 100 100" fill="none" className={clsx('text-bone', className)} aria-hidden="true">
@@ -33,7 +33,7 @@ export function ApprovedBadge({ className, compact = false }: { className?: stri
       )}
       title="Selo Approved — concedido automaticamente pelos critérios da plataforma"
     >
-      <BrandMark className="h-5 w-5 text-red-bright" strokeWidth={2.4} />
+      <BrandMark className="h-5 w-5 text-brand-bright" strokeWidth={2.4} />
       {compact ? 'Approved' : 'Selo Approved'}
     </span>
   );
