@@ -57,10 +57,10 @@ export function ProfileView({ profile, own, initialTab = 'avaliacoes' }: { profi
             <Avatar profile={profile} size={112} className="text-3xl" />
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                {level ? <p className="eyebrow text-red-bright">{level.name}</p> : <p className="eyebrow">Novo na comunidade</p>}
+                {level ? <p className="eyebrow text-brand-bright">{level.name}</p> : <p className="eyebrow">Novo na comunidade</p>}
                 {own && <Link href="/meus-ingressos" className="chip h-7">Meus ingressos</Link>}
               </div>
-              <h1 className="mt-3 font-display text-[40px] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-[60px]">{profile.full_name || profile.username}</h1>
+              <h1 className="mt-3 font-display text-[40px] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[60px]">{profile.full_name || profile.username}</h1>
               <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-mute">
                 <span>@{profile.username}</span>
                 {profile.city && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {profile.city}</span>}
@@ -80,7 +80,7 @@ export function ProfileView({ profile, own, initialTab = 'avaliacoes' }: { profi
             <div className="flex items-center gap-4 text-[11px] text-mute">
               <span className="whitespace-nowrap">Próximo nível: <span className="text-bone">{upcoming.name}</span></span>
               <span className="h-[3px] flex-1 overflow-hidden rounded-full bg-line">
-                <span className="block h-full bg-red transition-all" style={{ width: `${Math.min(100, (reviewCount / upcoming.min) * 100)}%` }} />
+                <span className="block h-full bg-brand transition-all" style={{ width: `${Math.min(100, (reviewCount / upcoming.min) * 100)}%` }} />
               </span>
               <span className="whitespace-nowrap">{reviewCount}/{upcoming.min}</span>
             </div>
@@ -134,9 +134,9 @@ export function ProfileView({ profile, own, initialTab = 'avaliacoes' }: { profi
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {achievements.map((a) => (
                 <div key={a.key} className={clsx('card flex items-center gap-4 p-5', !a.unlocked && 'opacity-40')}>
-                  <BrandMark className={clsx('h-12 w-12 shrink-0', a.unlocked ? 'text-red-bright' : 'text-mute')} strokeWidth={2} />
+                  <BrandMark className={clsx('h-12 w-12 shrink-0', a.unlocked ? 'text-brand-bright' : 'text-mute')} strokeWidth={2} />
                   <div>
-                    <p className="font-display text-[14px] font-bold uppercase tracking-tight">{a.name}</p>
+                    <p className="font-display text-[14px] font-bold tracking-[-0.03em]">{a.name}</p>
                     <p className="mt-1 text-[11px] text-mute">{a.description}</p>
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export function ProfileView({ profile, own, initialTab = 'avaliacoes' }: { profi
 function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="px-7 py-5 text-center">
-      <p className="font-display text-[34px] font-extrabold leading-none text-red-bright">{value.toLocaleString('pt-BR')}</p>
+      <p className="font-display text-[34px] font-extrabold leading-none text-brand-bright">{value.toLocaleString('pt-BR')}</p>
       <p className="mt-2 text-[10px] font-semibold uppercase tracking-nav text-mute">{label}</p>
     </div>
   );

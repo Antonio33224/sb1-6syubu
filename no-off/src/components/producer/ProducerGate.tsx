@@ -14,8 +14,8 @@ export function ProducerGate({ children, next = '/produtor' }: { children: React
   if (!user)
     return (
       <section className="container-site flex min-h-[60vh] flex-col items-start justify-center py-20">
-        <p className="eyebrow">Painel do produtor</p>
-        <h1 className="mt-4 font-display text-[44px] font-extrabold uppercase leading-[0.95] tracking-tight">Venda ingressos<br />das suas festas.</h1>
+        <p className="eyebrow-brand">Painel do produtor</p>
+        <h1 className="mt-4 font-display text-[40px] font-extrabold leading-[1] tracking-[-0.04em]">Venda ingressos<br />dos seus eventos.</h1>
         <p className="mt-5 max-w-md text-mute">Entre com seu celular (código por SMS) ou com sua conta Google.</p>
         <Link href={`/entrar?next=${encodeURIComponent(next)}`} className="btn-primary mt-8">Entrar</Link>
       </section>
@@ -23,14 +23,14 @@ export function ProducerGate({ children, next = '/produtor' }: { children: React
   if (user.suspended_at)
     return (
       <section className="container-site py-24">
-        <EmptyState title="Conta de produtor suspensa" text="Fale com a equipe NO OFF pelo contato do rodapé para mais informações." action={{ href: '/contato', label: 'Fale conosco' }} />
+        <EmptyState title="Conta de produtor suspensa" text="Fale com a equipe Ingressos+ pelo contato do rodapé para mais informações." action={{ href: '/contato', label: 'Fale conosco' }} />
       </section>
     );
   if (user.role !== 'admin_festa' && user.role !== 'super_admin')
     return (
       <section className="container-site flex min-h-[60vh] flex-col items-start justify-center py-20">
-        <p className="eyebrow">Painel do produtor</p>
-        <h1 className="mt-4 font-display text-[40px] font-extrabold uppercase leading-[0.95] tracking-tight">Quer vender<br />na NO OFF?</h1>
+        <p className="eyebrow-brand">Painel do produtor</p>
+        <h1 className="mt-4 font-display text-[40px] font-extrabold leading-[1] tracking-[-0.04em]">Quer vender<br />no Ingressos+?</h1>
         <p className="mt-5 max-w-md text-mute">Sua conta ainda não é de produtor. Fale com a equipe e informe o @ da sua conta (<strong className="text-bone">@{user.username}</strong>) para liberarmos o acesso.</p>
         <Link href="/contato" className="btn-primary mt-8">Fale conosco</Link>
       </section>

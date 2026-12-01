@@ -66,17 +66,17 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/80 p-0 backdrop-blur-sm animate-fade-in sm:items-center sm:p-6" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/80 p-0 backdrop-blur-md animate-fade-in sm:items-center sm:p-6" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onMouseDown={(e) => e.stopPropagation()}
-        className={clsx('max-h-[92vh] w-full overflow-y-auto rounded-t-card border border-line bg-ink-2 animate-fade-up sm:rounded-card', wide ? 'sm:max-w-3xl' : 'sm:max-w-lg')}
+        className={clsx('max-h-[92vh] w-full overflow-y-auto rounded-t-card border border-line bg-ink-2 shadow-glow animate-fade-up sm:rounded-card', wide ? 'sm:max-w-3xl' : 'sm:max-w-lg')}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-ink-2 px-6 py-4">
-          <p className="font-display text-sm font-bold uppercase tracking-tight">{title}</p>
-          <button onClick={onClose} aria-label="Fechar" className="flex h-8 w-8 items-center justify-center rounded-full text-mute hover:text-bone">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-ink-2/95 px-6 py-4 backdrop-blur">
+          <p className="font-display text-[16px] font-extrabold tracking-[-0.02em]">{title}</p>
+          <button onClick={onClose} aria-label="Fechar" className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-mute transition-colors hover:border-white/25 hover:text-bone">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -89,7 +89,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
 export function FieldError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="rounded-card border border-bone/20 bg-panel px-4 py-3 text-[13px] text-bone">
+    <p role="alert" className="rounded-field border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-[13px] text-rose-100">
       {message}
     </p>
   );

@@ -57,18 +57,18 @@ function EventBanner({ event, priority }: { event: HomeEvent; priority?: boolean
         <div className="rounded-sm bg-ink/85 px-3.5 py-2.5 text-center backdrop-blur-sm">
           <p className="text-[9px] font-bold tracking-nav text-mute">{d.weekday}</p>
           <p className="font-display text-[32px] font-extrabold leading-none">{d.day}</p>
-          <p className="mt-1 text-[9px] font-bold tracking-nav text-red-bright">{d.month}</p>
+          <p className="mt-1 text-[9px] font-bold tracking-nav text-brand-bright">{d.month}</p>
         </div>
         <div className="flex items-center gap-2">
-          {inWeek && <span className="rounded-sm bg-red px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-bone">{relativeDayLabel(event.event_date)}</span>}        </div>
+          {inWeek && <span className="rounded-sm bg-brand px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-bone">{relativeDayLabel(event.event_date)}</span>}        </div>
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-7">
-        <p className="text-[10px] font-bold uppercase tracking-nav text-red-bright">{event.venue.name}</p>
+        <p className="text-[10px] font-bold uppercase tracking-nav text-brand-bright">{event.venue.name}</p>
         <h3 className="mt-2 font-display text-[28px] font-extrabold uppercase leading-[0.92] tracking-tight sm:text-[40px]">{event.name}</h3>
         {event.dj_names.length > 0 && (
           <p className="mt-3 flex items-start gap-2 text-[13px] text-bone/85">
-            <Music2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-bright" />
+            <Music2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-bright" />
             <span className="line-clamp-2">{event.dj_names.join(' · ')}</span>
           </p>
         )}
@@ -77,7 +77,7 @@ function EventBanner({ event, priority }: { event: HomeEvent; priority?: boolean
             <MapPin className="h-3.5 w-3.5" /> {[event.venue.neighborhood, event.city ?? event.venue.city, event.start_time].filter(Boolean).join(' · ')}
           </p>
           <div className="flex items-center gap-4">
-            <span className="font-display text-[16px] font-bold text-red-bright">{eventPriceText(event, formatBRL)}</span>
+            <span className="font-display text-[16px] font-bold text-brand-bright">{eventPriceText(event, formatBRL)}</span>
             <Link href={`/eventos/${event.slug}`} className="btn-primary btn-sm pointer-events-auto" draggable={false}>
               Ver evento <ArrowRight className="h-3.5 w-3.5" />
             </Link>

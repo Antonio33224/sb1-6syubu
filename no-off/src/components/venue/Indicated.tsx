@@ -9,7 +9,7 @@ import type { Venue, VenueStats } from '@/types';
 export function IndicatedLabel({ className }: { className?: string }) {
   return (
     <span
-      title="Indicado pela curadoria NO OFF. Não altera notas nem posições nos rankings."
+      title="Indicado pela curadoria Ingressos+. Não altera notas nem posições nos rankings."
       className={clsx('inline-flex items-center rounded-sm bg-bone px-2 py-[3px] text-[9px] font-extrabold uppercase tracking-wide2 text-ink', className)}
     >
       Indicado
@@ -28,7 +28,7 @@ export function IndicatedCard({ venue, stats }: { venue: Venue; stats?: VenueSta
       <div className="flex items-end justify-between gap-3 p-5">
         <div className="min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-nav text-mute">{CATEGORY_LABEL[venue.category]} · {venue.city}</p>
-          <h3 className="mt-1.5 truncate font-display text-[17px] font-bold uppercase tracking-tight transition-colors group-hover:text-red-bright">{venue.name}</h3>
+          <h3 className="mt-1.5 truncate font-display text-[17px] font-bold tracking-[-0.03em] transition-colors group-hover:text-brand-bright">{venue.name}</h3>
         </div>
         <Score value={stats?.review_count ? stats.avg_rating : null} size="sm" />
       </div>
@@ -44,7 +44,7 @@ export function IndicatedRail({ venues, stats, className }: { venues: Venue[]; s
     <section className={clsx('container-site', className)} aria-labelledby="indicados-title">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="eyebrow">Curadoria NO OFF</p>
+          <p className="eyebrow">Curadoria Ingressos+</p>
           <h2 id="indicados-title" className="section-title mt-2">Indicados</h2>
         </div>
         <p className="max-w-sm text-[11px] text-mute">Seleção editorial identificada como “Indicado”. Não interfere nas notas nem nas posições dos rankings da comunidade.</p>

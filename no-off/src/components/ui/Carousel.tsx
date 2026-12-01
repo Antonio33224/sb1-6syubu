@@ -81,7 +81,7 @@ export function Carousel({
   };
 
   const btn =
-    'flex h-11 w-11 items-center justify-center rounded-full border border-line bg-ink/80 text-bone backdrop-blur transition-all duration-300 hover:border-red hover:text-red-bright disabled:pointer-events-none disabled:opacity-30';
+    'flex h-11 w-11 items-center justify-center rounded-full border border-line bg-ink/80 text-bone backdrop-blur transition-all duration-300 hover:border-brand hover:text-brand-bright disabled:pointer-events-none disabled:opacity-30';
 
   return (
     <div className={clsx('relative', className)} role="region" aria-roledescription="carrossel" aria-label={label}>

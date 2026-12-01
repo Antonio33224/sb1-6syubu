@@ -43,7 +43,7 @@ export function ReportPanel({ eventId }: { eventId: string }) {
         {SECTIONS.map((s) => (
           <div key={s.value} className="card flex flex-col justify-between gap-5 p-6">
             <div>
-              <p className="font-display text-[17px] font-bold uppercase tracking-tight">{s.label}</p>
+              <p className="font-display text-[17px] font-bold tracking-[-0.03em]">{s.label}</p>
               <p className="mt-2 text-[12px] text-mute">{s.text}</p>
             </div>
             <div className="flex flex-wrap gap-2">

@@ -133,7 +133,7 @@ export function createAdminSecurityHandlers(deps: AdminDeps = defaultAdminDeps) 
     try {
       await mailer.send({
         to,
-        subject: '[NO OFF] Teste de alertas de segurança',
+        subject: '[Ingressos+] Teste de alertas de segurança',
         text: 'Este é um e-mail de teste. Os alertas de tentativas de login falhas serão enviados para este endereço.',
       });
     } catch (err) {

@@ -56,7 +56,7 @@ function ReviewTile({ item, featured }: { item: ReviewWithMeta; featured: boolea
   const { review, author, venue } = item;
   const photo = review.photos[0];
   return (
-    <article className={`group flex flex-col overflow-hidden rounded-card border border-line bg-panel transition-colors duration-500 hover:border-red/40 ${featured ? 'md:col-span-2 md:flex-row lg:row-span-2 lg:col-span-1 lg:flex-col' : ''}`}>
+    <article className={`group flex flex-col overflow-hidden rounded-card border border-line bg-panel transition-colors duration-500 hover:border-brand/40 ${featured ? 'md:col-span-2 md:flex-row lg:row-span-2 lg:col-span-1 lg:flex-col' : ''}`}>
       <Link href={`/boates/${venue.slug}#avaliacoes`} className={`relative block shrink-0 overflow-hidden ${featured ? 'aspect-[16/10] md:aspect-auto md:w-1/2 lg:aspect-[4/3.4] lg:w-auto' : 'aspect-[16/8]'}`}>
         <Photo src={photo ?? venue.cover_image} alt={photo ? `Foto da experiência por @${author.username}` : venue.name} />
         <div className="absolute inset-0 bg-gradient-to-t from-panel via-transparent to-transparent" />
@@ -66,16 +66,16 @@ function ReviewTile({ item, featured }: { item: ReviewWithMeta; featured: boolea
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <Link href={`/boates/${venue.slug}`} className="font-display text-[18px] font-extrabold uppercase leading-tight tracking-tight transition-colors hover:text-red-bright">
+        <Link href={`/boates/${venue.slug}`} className="font-display text-[18px] font-extrabold uppercase leading-tight tracking-tight transition-colors hover:text-brand-bright">
           {venue.name}
         </Link>
         <p className="mt-1 text-[10px] font-semibold uppercase tracking-nav text-mute">{venue.neighborhood} · {venue.city}</p>
         <p className={`relative mt-4 text-[14px] leading-relaxed text-bone/85 ${featured ? 'line-clamp-6' : 'line-clamp-3'}`}>
-          <Quote className="mb-1 mr-1 inline h-3.5 w-3.5 -scale-x-100 text-red-bright" />
+          <Quote className="mb-1 mr-1 inline h-3.5 w-3.5 -scale-x-100 text-brand-bright" />
           {review.comment}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <Link href={`/u/${author.username}`} className="flex min-w-0 items-center gap-2.5 hover:text-red-bright">
+          <Link href={`/u/${author.username}`} className="flex min-w-0 items-center gap-2.5 hover:text-brand-bright">
             <Avatar profile={author} size={28} />
             <span className="truncate text-[12px] font-semibold">@{author.username}</span>
           </Link>
@@ -90,7 +90,7 @@ function ReviewTile({ item, featured }: { item: ReviewWithMeta; featured: boolea
 
 function ApprovedTile() {
   return (
-    <Link href="/approved" className="group flex flex-col items-center justify-center rounded-card border border-line bg-gradient-to-br from-red/[0.12] via-panel to-panel px-7 py-10 text-center transition-colors hover:border-red/50">
+    <Link href="/approved" className="group flex flex-col items-center justify-center rounded-card border border-line bg-gradient-to-br from-brand/[0.12] via-panel to-panel px-7 py-10 text-center transition-colors hover:border-brand/50">
       <BrandMark className="h-[84px] w-[84px] transition-transform duration-700 group-hover:rotate-12" strokeWidth={1.4} />
       <p className="mt-6 font-display text-[19px] font-extrabold uppercase leading-tight tracking-tight">Selo<br />Approved</p>
       <p className="mt-3 max-w-[220px] text-[13px] text-mute">O selo das casas com notas altas e consistentes, validadas pela comunidade.</p>

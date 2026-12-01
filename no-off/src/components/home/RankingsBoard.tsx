@@ -24,9 +24,9 @@ interface Board {
 }
 
 const BOARDS: Board[] = [
-  { key: 'top10', label: 'Top 10 da cidade', hint: 'Ranking geral NO OFF: média bayesiana ponderada por recência e confiabilidade.', metricLabel: 'Nota' },
-  { key: 'eletronica', label: 'Música eletrônica', hint: 'Casas com house, techno ou eletrônica no line-up, ordenadas pela pontuação NO OFF.', metricLabel: 'Nota' },
-  { key: 'funk', label: 'Funk', hint: 'Casas e festas com funk na programação, ordenadas pela pontuação NO OFF.', metricLabel: 'Nota' },
+  { key: 'top10', label: 'Top 10 da cidade', hint: 'Ranking geral Ingressos+: média bayesiana ponderada por recência e confiabilidade.', metricLabel: 'Nota' },
+  { key: 'eletronica', label: 'Música eletrônica', hint: 'Casas com house, techno ou eletrônica no line-up, ordenadas pela pontuação Ingressos+.', metricLabel: 'Nota' },
+  { key: 'funk', label: 'Funk', hint: 'Casas e festas com funk na programação, ordenadas pela pontuação Ingressos+.', metricLabel: 'Nota' },
   { key: 'vip', label: 'Experiências VIP', hint: 'Casas de faixa premium (R$$$$), ordenadas pela nota de atendimento e experiência geral.', metricLabel: 'Atend. + exp.' },
   { key: 'custo', label: 'Custo-benefício', hint: 'Ordenado pelo critério “Bebidas e preços” avaliado pela comunidade.', metricLabel: 'Bebidas e preços' },
   { key: 'ambiente', label: 'Melhores ambientes', hint: 'Ordenado pelo critério “Ambiente” avaliado pela comunidade.', metricLabel: 'Ambiente' },
@@ -90,7 +90,7 @@ export function RankingsBoard({ data, rows, city }: { data: HomeData | null; row
                 onClick={() => setActive(b.key)}
                 className={clsx(
                   'chip shrink-0 lg:flex lg:h-auto lg:w-full lg:items-center lg:justify-between lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:px-0 lg:py-4 lg:text-left lg:last:border-b-0',
-                  active === b.key ? 'chip-active lg:text-red-bright' : 'lg:hover:text-bone',
+                  active === b.key ? 'chip-active lg:text-brand-bright' : 'lg:hover:text-bone',
                 )}
               >
                 <span className="flex items-center gap-3">
@@ -121,8 +121,8 @@ export function RankingsBoard({ data, rows, city }: { data: HomeData | null; row
                     <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/10" />
                     <span className="absolute left-6 top-4 font-display text-[180px] font-extrabold leading-none tracking-[-0.06em] text-bone/90">1</span>
                     <div className="absolute inset-x-0 bottom-0 p-6">
-                      <p className="text-[10px] font-extrabold uppercase tracking-wide2 text-red-bright">{board.label}</p>
-                      <h3 className="mt-2 font-display text-[36px] font-extrabold uppercase leading-[0.92] tracking-tight transition-colors group-hover:text-red-bright">{leader.venue.name}</h3>
+                      <p className="text-[10px] font-extrabold uppercase tracking-wide2 text-brand-bright">{board.label}</p>
+                      <h3 className="mt-2 font-display text-[36px] font-extrabold uppercase leading-[0.92] tracking-tight transition-colors group-hover:text-brand-bright">{leader.venue.name}</h3>
                       <p className="mt-2 text-[11px] font-semibold uppercase tracking-nav text-bone/70">{leader.venue.neighborhood} · {leader.venue.city}</p>
                     </div>
                   </Link>
@@ -131,20 +131,20 @@ export function RankingsBoard({ data, rows, city }: { data: HomeData | null; row
                   {entries.map((e, i) => (
                     <li key={e.venue.id} className="animate-fade-up border-b border-line" style={{ animationDelay: `${i * 45}ms` }}>
                       <Link href={`/boates/${e.venue.slug}`} className="group grid grid-cols-[64px_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[84px_1fr_auto]">
-                        <span className={clsx('font-display text-[44px] font-extrabold leading-none tracking-[-0.05em] sm:text-[56px]', i === 0 ? 'text-red-bright' : i < 3 ? 'text-bone' : 'text-bone/35')}>
+                        <span className={clsx('font-display text-[44px] font-extrabold leading-none tracking-[-0.05em] sm:text-[56px]', i === 0 ? 'text-brand-bright' : i < 3 ? 'text-bone' : 'text-bone/35')}>
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate font-display text-[16px] font-bold uppercase tracking-tight transition-colors group-hover:text-red-bright sm:text-[19px]">{e.venue.name}</p>
+                          <p className="truncate font-display text-[16px] font-bold uppercase tracking-tight transition-colors group-hover:text-brand-bright sm:text-[19px]">{e.venue.name}</p>
                           <p className="mt-1 truncate text-[10px] font-semibold uppercase tracking-nav text-mute">
                             {e.venue.neighborhood} · {e.venue.city}
                           </p>
-                          <p className="mt-1 text-[11px] font-semibold text-red-bright/90">
+                          <p className="mt-1 text-[11px] font-semibold text-brand-bright/90">
                             {hasAvgPrice(e.venue) ? <>Média {brl(e.venue.avg_price)} <span className="font-normal text-mute">/pessoa</span></> : <span className="font-normal text-mute">{priceLabel(e.venue.price_range)} · média não informada</span>}
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="font-display text-[22px] font-bold leading-none text-red-bright sm:text-[26px]">{e.metric.toFixed(1)}</p>
+                          <p className="font-display text-[22px] font-bold leading-none text-brand-bright sm:text-[26px]">{e.metric.toFixed(1)}</p>
                           <p className="mt-1 text-[9px] font-semibold uppercase tracking-nav text-mute">{board.metricLabel}</p>
                         </div>
                       </Link>

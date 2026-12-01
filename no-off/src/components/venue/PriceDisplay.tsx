@@ -16,15 +16,15 @@ export function PriceTag({ venue, className, tone = 'solid' }: { venue: Venue; c
     <div
       className={clsx(
         'inline-flex flex-col rounded-[4px] border px-3 py-2 leading-none',
-        tone === 'glass' ? 'border-red/35 bg-ink/70 backdrop-blur-md' : 'border-red/30 bg-red-soft',
+        tone === 'glass' ? 'border-brand/35 bg-ink/70 backdrop-blur-md' : 'border-brand/30 bg-brand-soft',
         className,
       )}
       title={has ? 'Média estimada por pessoa' : 'Média de preço ainda não informada'}
     >
-      <span className="text-[8px] font-bold uppercase tracking-nav text-red-bright/90">Média</span>
+      <span className="text-[8px] font-bold uppercase tracking-nav text-brand-bright/90">Média</span>
       {has ? (
         <span className="mt-1 flex items-baseline gap-1">
-          <span className="font-display text-[19px] font-extrabold tracking-tight text-red-bright">{brl(venue.avg_price)}</span>
+          <span className="font-display text-[19px] font-extrabold tracking-tight text-brand-bright">{brl(venue.avg_price)}</span>
           <span className="text-[9px] font-semibold uppercase tracking-nav text-bone/60">/pessoa</span>
         </span>
       ) : (
@@ -44,17 +44,17 @@ export function PricePanel({ venue, className }: { venue: Venue; className?: str
   return (
     <section
       aria-label="Média de preços"
-      className={clsx('relative overflow-hidden rounded-card border border-red/30 bg-gradient-to-br from-red/[0.14] via-panel to-panel', className)}
+      className={clsx('relative overflow-hidden rounded-card border border-brand/30 bg-gradient-to-br from-brand/[0.14] via-panel to-panel', className)}
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-red/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand/20 blur-3xl" />
       <div className="relative p-6 sm:p-8">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[10px] font-extrabold uppercase tracking-wide2 text-red-bright">Média de preços</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-wide2 text-brand-bright">Média de preços</p>
         </div>
 
         {has ? (
           <div className="mt-4">
-            <p className="font-display text-[56px] font-extrabold leading-[0.9] tracking-[-0.03em] text-red-bright sm:text-[68px]">{brl(venue.avg_price)}</p>
+            <p className="font-display text-[56px] font-extrabold leading-[0.9] tracking-[-0.03em] text-brand-bright sm:text-[68px]">{brl(venue.avg_price)}</p>
             <p className="mt-2 text-[11px] font-semibold uppercase tracking-nav text-bone/70">Por pessoa · estimativa</p>
           </div>
         ) : (
@@ -73,7 +73,7 @@ export function PricePanel({ venue, className }: { venue: Venue; className?: str
               return (
                 <div key={r.key} className="flex items-center justify-between gap-4 py-3.5">
                   <dt className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-nav text-mute">
-                    <Icon className="h-3.5 w-3.5 text-red-bright/80" strokeWidth={2} /> {r.label}
+                    <Icon className="h-3.5 w-3.5 text-brand-bright/80" strokeWidth={2} /> {r.label}
                   </dt>
                   <dd className="font-display text-[15px] font-bold tracking-tight text-bone">{r.value}</dd>
                 </div>
@@ -82,7 +82,7 @@ export function PricePanel({ venue, className }: { venue: Venue; className?: str
           </dl>
         )}
         <p className="mt-5 text-[10px] leading-relaxed text-mute/80">
-          Valores de referência informados pela curadoria NO OFF. Podem variar por data, evento e lote.
+          Valores de referência informados pela curadoria Ingressos+. Podem variar por data, evento e lote.
         </p>
       </div>
     </section>

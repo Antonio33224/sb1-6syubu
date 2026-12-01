@@ -24,7 +24,7 @@ export function Score({
   const s = SIZES[size];
   return (
     <span className={clsx('inline-flex items-baseline gap-[2px] font-display leading-none', className)}>
-      <span className={clsx('font-bold tracking-tight text-red-bright', s.n)}>{formatScore(value)}</span>
+      <span className={clsx('font-bold tracking-tight text-brand-bright', s.n)}>{formatScore(value)}</span>
       {showMax && <span className={clsx('font-semibold text-bone/70', s.s)}>/10</span>}
     </span>
   );

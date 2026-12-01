@@ -78,7 +78,7 @@ export function ReviewForm({ venue, existing, onSaved }: { venue: Venue; existin
                   {c.label}
                   <span className="ml-2 text-[10px] font-normal text-mute">peso {Math.round(c.weight * 100)}%</span>
                 </label>
-                <span className="font-display text-xl font-bold text-red-bright sm:order-last sm:text-right">{scores[c.key]}</span>
+                <span className="font-display text-xl font-bold text-brand-bright sm:order-last sm:text-right">{scores[c.key]}</span>
                 <input
                   id={c.key}
                   type="range"
@@ -87,7 +87,7 @@ export function ReviewForm({ venue, existing, onSaved }: { venue: Venue; existin
                   step={1}
                   value={scores[c.key]}
                   onChange={(e) => setScores((s) => ({ ...s, [c.key]: Number(e.target.value) }))}
-                  className="col-span-2 w-full accent-[#E10600] sm:col-span-1"
+                  className="col-span-2 w-full accent-brand-vivid sm:col-span-1"
                   aria-valuetext={`${scores[c.key]} de 10`}
                 />
               </div>

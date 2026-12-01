@@ -29,7 +29,7 @@ export function BuyDisc({ slide, size }: { slide: HeroSlide; size: 'sm' | 'lg' }
       draggable={false}
       className={clsx('group relative block shrink-0 rounded-full', lg ? 'size-[184px]' : 'size-[120px]')}
     >
-      <span aria-hidden className="absolute inset-[10%] rounded-full bg-red/50 opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+      <span aria-hidden className="absolute inset-[10%] rounded-full bg-brand/50 opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
       <span aria-hidden className="hero-spin absolute inset-0 block">
         <span className="hero-spin-boost absolute inset-0 block">
           <svg viewBox="0 0 200 200" className="h-full w-full overflow-visible">
@@ -44,14 +44,14 @@ export function BuyDisc({ slide, size }: { slide: HeroSlide; size: 'sm' | 'lg' }
           </svg>
         </span>
       </span>
-      <span className="absolute inset-[22%] flex flex-col items-center justify-center rounded-full bg-bone px-1 text-center text-ink shadow-[0_0_44px_-6px_var(--red)] transition-transform duration-500 ease-out group-hover:scale-[1.07] group-focus-visible:scale-[1.07]">
+      <span className="absolute inset-[22%] flex flex-col items-center justify-center rounded-full bg-bone px-1 text-center text-ink shadow-[0_0_44px_-6px_var(--brand)] transition-transform duration-500 ease-out group-hover:scale-[1.07] group-focus-visible:scale-[1.07]">
         {slide.lotLabel && (
-          <span className={clsx('max-w-full truncate font-mono font-bold uppercase text-red-deep', lg ? 'text-[9px] tracking-[0.18em]' : 'text-[7px] tracking-[0.12em]')}>
+          <span className={clsx('max-w-full truncate font-mono font-bold uppercase text-brand-deep', lg ? 'text-[9px] tracking-[0.18em]' : 'text-[7px] tracking-[0.12em]')}>
             {slide.lotLabel}
           </span>
         )}
         <span className={clsx('font-display font-extrabold uppercase leading-none tracking-tight', priceClass, slide.lotLabel && (lg ? 'mt-1' : 'mt-0.5'))}>{slide.priceText}</span>
-        <ArrowUpRight aria-hidden className={clsx('text-red-deep transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5', lg ? 'mt-1 h-4 w-4' : 'mt-0.5 h-3 w-3')} strokeWidth={2.4} />
+        <ArrowUpRight aria-hidden className={clsx('text-brand-deep transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5', lg ? 'mt-1 h-4 w-4' : 'mt-0.5 h-3 w-3')} strokeWidth={2.4} />
       </span>
     </Link>
   );

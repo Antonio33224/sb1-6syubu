@@ -129,8 +129,8 @@ async function alertAdmin(deps: TicketDeps, r: Ready, subject: string, lines: st
   const { data } = await r.svc.from('admin_settings').select('admin_alert_email').eq('id', 1).maybeSingle();
   const to = (data as { admin_alert_email?: string | null } | null)?.admin_alert_email;
   if (!to) return;
-  const text = ['Alerta de pagamento — NO OFF', '', ...lines, '', `Confira no painel: ${r.env.siteUrl}/admin`].join('\n');
-  await mailer.send({ to, subject: `[NO OFF] ${subject}`, text, html: `<pre style="font-family:Arial,sans-serif">${escapeHtml(text)}</pre>` });
+  const text = ['Alerta de pagamento — Ingressos+', '', ...lines, '', `Confira no painel: ${r.env.siteUrl}/admin`].join('\n');
+  await mailer.send({ to, subject: `[Ingressos+] ${subject}`, text, html: `<pre style="font-family:Arial,sans-serif">${escapeHtml(text)}</pre>` });
 }
 
 // ------------------------------------------------------------------ aplicação do pagamento

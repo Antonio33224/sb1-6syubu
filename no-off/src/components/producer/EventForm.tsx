@@ -87,7 +87,7 @@ export function EventForm({ initial, onSaved }: { initial?: EventItem; onSaved?:
       <fieldset className="rounded-card border border-line p-4 sm:col-span-2 sm:p-5">
         <legend className="px-2 text-[10px] font-extrabold uppercase tracking-wide2 text-mute">Local</legend>
         <div className="mb-4 flex flex-wrap gap-2">
-          <button type="button" onClick={() => setUseVenue(true)} className={`chip ${useVenue ? 'chip-active' : ''}`}>Casa cadastrada na NO OFF</button>
+          <button type="button" onClick={() => setUseVenue(true)} className={`chip ${useVenue ? 'chip-active' : ''}`}>Casa cadastrada no Ingressos+</button>
           <button type="button" onClick={() => setUseVenue(false)} className={`chip ${!useVenue ? 'chip-active' : ''}`}>Outro local</button>
         </div>
         {useVenue ? (
@@ -136,7 +136,7 @@ export function EventForm({ initial, onSaved }: { initial?: EventItem; onSaved?:
           <option value="draft">Rascunho (não aparece no site)</option>
           <option value="published">Publicada</option>
           <option value="cancelled">Cancelada</option>
-          {e.status === 'suspended' && <option value="suspended">Suspensa pela NO OFF</option>}
+          {e.status === 'suspended' && <option value="suspended">Suspensa pelo Ingressos+</option>}
         </select>
       </label>
 

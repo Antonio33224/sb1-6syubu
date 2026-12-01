@@ -24,7 +24,7 @@ export function WeekAttractions({ data, city }: { data: HomeData | null; city: s
 
   return (
     <section className="relative overflow-hidden border-t border-line py-16 sm:py-24">
-      <div className="pointer-events-none absolute -right-40 top-20 h-[480px] w-[480px] rounded-full bg-red/[0.07] blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 top-20 h-[480px] w-[480px] rounded-full bg-brand/[0.07] blur-[120px]" />
       <div className="container-site relative">
         <HomeSectionTitle
           index="03"
@@ -76,16 +76,16 @@ function ArtistCard({ event }: { event: HomeEvent }) {
   const headliner = event.dj_names[0] ?? event.name;
   const others = event.dj_names.slice(1);
   return (
-    <article className="group relative flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-card border border-line bg-panel transition-colors duration-500 hover:border-red/50 sm:w-[300px]">
+    <article className="group relative flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-card border border-line bg-panel transition-colors duration-500 hover:border-brand/50 sm:w-[300px]">
       <Link href={`/eventos/${event.slug}`} className="relative block aspect-[4/5] overflow-hidden" draggable={false}>
         <Photo src={event.cover_image} alt={`${headliner} — ${event.name}`} />
         <div className="absolute inset-0 bg-gradient-to-t from-panel via-ink/20 to-transparent" />
         <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-          <span className="rounded-sm bg-ink/85 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-red-bright backdrop-blur-sm">
+          <span className="rounded-sm bg-ink/85 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-brand-bright backdrop-blur-sm">
             {relativeDayLabel(event.event_date)}
           </span>        </div>
         <div className="absolute inset-x-0 bottom-0 p-5">
-          <h3 className="font-display text-[26px] font-extrabold uppercase leading-[0.92] tracking-tight transition-colors group-hover:text-red-bright">{headliner}</h3>
+          <h3 className="font-display text-[26px] font-extrabold uppercase leading-[0.92] tracking-tight transition-colors group-hover:text-brand-bright">{headliner}</h3>
           {others.length > 0 && <p className="mt-1.5 truncate text-[11px] font-semibold uppercase tracking-nav text-bone/60">+ {others.join(' · ')}</p>}
         </div>
       </Link>

@@ -4,7 +4,7 @@
  * public_events — exatamente o que um visitante anônimo pode ver.
  */
 import { createClient } from '@supabase/supabase-js';
-import { PUBLIC_EVENT_COLUMNS } from '@/lib/public-events';
+import { isMissingColumnError, PUBLIC_EVENT_COLUMNS, PUBLIC_EVENT_COLUMNS_LEGACY } from '@/lib/public-events';
 
 export function anonServerClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
@@ -18,7 +18,10 @@ export async function findPublicEvent(slug: string): Promise<Record<string, unkn
   const db = anonServerClient();
   if (!db) throw new Error('Supabase não configurado (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY).');
   if (!/^[a-z0-9-]{1,140}$/i.test(slug)) return null;
-  const { data, error } = await db.from('public_events').select(PUBLIC_EVENT_COLUMNS).eq('slug', slug).maybeSingle();
+  const run = (cols: string) => db.from('public_events').select(cols).eq('slug', slug).maybeSingle();
+  let { data, error } = await run(PUBLIC_EVENT_COLUMNS);
+  // Migração 0009 ainda não aplicada → colunas antigas.
+  if (error && isMissingColumnError(error)) ({ data, error } = await run(PUBLIC_EVENT_COLUMNS_LEGACY));
   if (error) throw new Error(`public_events: ${error.message}`);
   return (data as unknown as Record<string, unknown>) ?? null;
 }

@@ -14,8 +14,8 @@ export interface CityControlProps {
 /** Seletor compacto de cidade (filtra a home inteira — lógica do HomeView). */
 export function CityControl({ city, cities, onCity }: CityControlProps) {
   return (
-    <label className="relative inline-flex h-11 min-w-0 shrink-0 items-center gap-2 rounded-full border border-bone/30 pl-4 pr-9 font-mono text-[10px] uppercase tracking-[0.25em] text-bone transition-colors focus-within:border-red-bright hover:border-red-bright">
-      <MapPin aria-hidden className="h-3.5 w-3.5 shrink-0 text-red-bright" />
+    <label className="relative inline-flex h-11 min-w-0 shrink-0 items-center gap-2 rounded-full border border-bone/30 pl-4 pr-9 font-mono text-[10px] uppercase tracking-[0.25em] text-bone transition-colors focus-within:border-brand-bright hover:border-brand-bright">
+      <MapPin aria-hidden className="h-3.5 w-3.5 shrink-0 text-brand-bright" />
       <span className="max-w-[150px] truncate">{city || 'Todas as cidades'}</span>
       <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 h-3.5 w-3.5 text-bone/70" />
       <select aria-label="Selecionar cidade" value={city} onChange={(e) => onCity(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0">
@@ -35,7 +35,7 @@ function Progress({ active, animated, playing, index }: { active: boolean; anima
   return (
     <span
       key={index}
-      className={clsx('block h-full w-full bg-red', animated && 'hero-progress')}
+      className={clsx('block h-full w-full bg-brand', animated && 'hero-progress')}
       style={animated ? { animationDuration: `${SLIDE_MS}ms`, animationPlayState: playing ? 'running' : 'paused' } : undefined}
     />
   );
@@ -91,10 +91,10 @@ export function HeroChapters({
                     <Progress active={active} animated={animated} playing={playing} index={index} />
                   </span>
                   <span aria-hidden className="mt-3 flex items-baseline gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-bone">
-                    <span className={active ? 'text-red-bright' : undefined}>{pad(i + 1)}</span>
+                    <span className={active ? 'text-brand-bright' : undefined}>{pad(i + 1)}</span>
                     <span>{s.chapterDay}</span>
                   </span>
-                  <span aria-hidden className="mt-1.5 block truncate font-display text-[13px] font-extrabold uppercase tracking-tight text-bone transition-colors group-hover:text-red-bright">
+                  <span aria-hidden className="mt-1.5 block truncate font-display text-[13px] font-extrabold uppercase tracking-tight text-bone transition-colors group-hover:text-brand-bright">
                     {s.title}
                   </span>
                 </button>
@@ -108,7 +108,7 @@ export function HeroChapters({
               type="button"
               onClick={onPrev}
               aria-label="Festa anterior"
-              className="flex size-11 items-center justify-center rounded-full border border-bone/60 text-bone transition-colors hover:border-red-bright hover:text-red-bright"
+              className="flex size-11 items-center justify-center rounded-full border border-bone/60 text-bone transition-colors hover:border-brand-bright hover:text-brand-bright"
             >
               <ArrowLeft aria-hidden className="h-4 w-4" />
             </button>
@@ -116,7 +116,7 @@ export function HeroChapters({
               type="button"
               onClick={onNext}
               aria-label="Próxima festa"
-              className="flex size-11 items-center justify-center rounded-full bg-red text-bone shadow-[0_0_24px_-6px_var(--red)] transition-colors hover:bg-red-bright active:bg-red-deep"
+              className="flex size-11 items-center justify-center rounded-full bg-brand text-bone shadow-[0_0_24px_-6px_var(--brand)] transition-colors hover:bg-brand-vivid active:bg-brand-deep"
             >
               <ArrowRight aria-hidden className="h-4 w-4" />
             </button>
@@ -130,7 +130,7 @@ export function HeroChapters({
           <CityControl {...cityControl} />
           {n > 1 && (
             <p aria-hidden className="shrink-0 font-mono text-[10px] uppercase tracking-[0.25em] text-bone">
-              <span className="text-red-bright">{pad(index + 1)}</span> / {pad(n)}
+              <span className="text-brand-bright">{pad(index + 1)}</span> / {pad(n)}
             </p>
           )}
         </div>

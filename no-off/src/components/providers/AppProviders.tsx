@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { getDataService, SUPABASE_CONFIGURED, type DataService } from '@/services';
 import type { Favorite, Profile } from '@/types';
+import { SITE_NAME } from '@/lib/brand';
 
 // ---------------------------------------------------------------- auth / data
 interface AppContextValue {
@@ -105,12 +106,12 @@ function ConfiguredProviders({ children }: { children: ReactNode }) {
           {toasts.map((t) => (
             <div
               key={t.id}
-              className={`animate-fade-up rounded-card border px-5 py-4 text-sm backdrop-blur ${
-                t.tone === 'error' ? 'border-bone/30 bg-ink/95 text-bone' : 'border-red/40 bg-ink/95 text-bone'
+              className={`animate-fade-up rounded-2xl border px-5 py-4 text-sm shadow-glow backdrop-blur-md ${
+                t.tone === 'error' ? 'border-rose-400/30 bg-ink-2/95 text-bone' : 'border-brand/40 bg-ink-2/95 text-bone'
               }`}
             >
-              <span className={`mr-2 text-[10px] font-bold uppercase tracking-nav ${t.tone === 'error' ? 'text-mute' : 'text-red-bright'}`}>
-                {t.tone === 'error' ? 'Atenção' : 'NO OFF'}
+              <span className={`mr-2 text-[10px] font-bold uppercase tracking-nav ${t.tone === 'error' ? 'text-rose-300' : 'text-brand-bright'}`}>
+                {t.tone === 'error' ? 'Atenção' : SITE_NAME}
               </span>
               {t.message}
             </div>

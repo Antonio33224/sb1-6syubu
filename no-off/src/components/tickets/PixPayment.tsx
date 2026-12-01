@@ -59,8 +59,8 @@ export function PixPayment({
   if (paid) {
     return (
       <div className="card flex flex-col items-center gap-4 p-8 text-center" role="status" aria-live="polite">
-        <CheckCircle2 className="h-12 w-12 text-red-bright" />
-        <p className="font-display text-[24px] font-extrabold uppercase tracking-tight">Pagamento confirmado!</p>
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-400/10 ring-8 ring-emerald-400/5"><CheckCircle2 className="h-9 w-9 text-emerald-300" /></span>
+        <p className="font-display text-[26px] font-extrabold tracking-[-0.03em]">Pagamento confirmado!</p>
         <p className="text-sm text-mute">Seus ingressos foram emitidos e enviados por e-mail.</p>
       </div>
     );
@@ -76,17 +76,17 @@ export function PixPayment({
   return (
     <div className="card flex flex-col gap-5 p-6 sm:p-8">
       <div className="flex items-center justify-between gap-3">
-        <p className="eyebrow text-red-bright">Pagamento</p>
-        {sandbox && <span className="rounded-full border border-line px-3 py-1 text-[10px] font-bold uppercase tracking-nav text-mute">Ambiente de teste</span>}
+        <div><p className="text-[18px] font-extrabold tracking-[-0.02em]">Pagamento</p><p className="mt-0.5 text-[13px] text-mute">Pix com confirmação automática</p></div>
+        {sandbox && <span className="badge-warning">Ambiente de teste</span>}
       </div>
 
-      {error && <p role="alert" className="rounded-card border border-red/40 bg-red-soft px-4 py-3 text-[13px]">{error}</p>}
+      {error && <p role="alert" className="rounded-field border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-[13px] text-rose-100">{error}</p>}
 
       {!pix ? (
         <div className="flex flex-col items-center gap-3 py-6 text-center">
           {busy === 'pix' ? (
             <>
-              <Loader2 className="h-8 w-8 animate-spin text-red-bright" />
+              <Loader2 className="h-8 w-8 animate-spin text-brand-bright" />
               <p className="text-sm text-mute">Gerando o Pix…</p>
             </>
           ) : (
@@ -100,17 +100,17 @@ export function PixPayment({
         </div>
       ) : (
         <>
-          <p className="text-sm text-bone/85">Abra o app do seu banco, escolha <strong>Pix → Pagar com QR Code</strong> ou use o copia e cola. A confirmação é automática.</p>
+          <p className="text-[14px] leading-relaxed text-soft">Abra o app do seu banco, escolha <strong>Pix → Pagar com QR Code</strong> ou use o copia e cola. A confirmação é automática.</p>
           {src ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={src} alt="QR Code Pix" width={224} height={224} className="h-56 w-56 self-center rounded-card bg-white p-3" />
+            <img src={src} alt="QR Code Pix" width={224} height={224} className="h-60 w-60 self-center rounded-3xl bg-white p-4 shadow-glow-lg" />
           ) : null}
           <label>
             <span className="field-label">Pix copia e cola</span>
             <textarea readOnly className="field h-auto break-all py-3 font-mono text-[11px]" rows={3} value={pix.br_code} onFocus={(e) => e.currentTarget.select()} />
           </label>
-          <button onClick={copy} className="btn-primary self-start"><Copy className="h-4 w-4" /> Copiar código</button>
-          <div className="flex items-center gap-2 text-[12px] text-mute" role="timer" aria-live="off">
+          <button onClick={copy} className="btn-primary w-full sm:w-auto sm:self-start"><Copy className="h-4 w-4" /> Copiar código</button>
+          <div className="flex items-center gap-2 rounded-full border border-line bg-ink px-4 py-2.5 text-[13px] text-mute sm:self-start" role="timer" aria-live="off">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             Aguardando pagamento{remaining !== null ? <> · expira em <strong className="font-display text-bone">{mm}:{ss}</strong></> : null}
           </div>

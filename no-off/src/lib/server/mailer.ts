@@ -2,7 +2,7 @@
  * Envio de e-mails transacionais por SMTP (nodemailer). SOMENTE NO SERVIDOR.
  *
  * Variáveis: SMTP_HOST, SMTP_PORT (padrão 587), SMTP_SECURE ("true" para 465),
- * SMTP_USER, SMTP_PASS, EMAIL_FROM (ex.: "NO OFF <alertas@seudominio.com>").
+ * SMTP_USER, SMTP_PASS, EMAIL_FROM (ex.: "Ingressos+ <alertas@seudominio.com>").
  * Sem SMTP_HOST/EMAIL_FROM o envio fica desativado (o alerta continua no audit log).
  */
 import nodemailer from 'nodemailer';
@@ -92,7 +92,7 @@ export function loginAlertEmail(i: LoginAlertInput): Omit<MailMessage, 'to'> {
   // O e-mail tentado é dado do usuário: só vai no corpo (nunca no assunto/cabeçalhos) e é escapado no HTML.
   const account = i.email.slice(0, 254);
   const lines = [
-    'Alerta de segurança — NO OFF',
+    'Alerta de segurança — Ingressos+',
     '',
     `Detectamos muitas tentativas de login falhas (limite: ${i.threshold} em ${i.windowMinutes} min).`,
     '',
@@ -107,7 +107,7 @@ export function loginAlertEmail(i: LoginAlertInput): Omit<MailMessage, 'to'> {
     'Novos alertas são agrupados pelo intervalo mínimo configurado no painel.',
   ];
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">
-<h2 style="margin:0 0 12px">Alerta de segurança — NO OFF</h2>
+<h2 style="margin:0 0 12px">Alerta de segurança — Ingressos+</h2>
 <p>Detectamos muitas tentativas de login falhas (limite: ${i.threshold} em ${i.windowMinutes} min).</p>
 <table style="border-collapse:collapse">
 <tr><td style="padding:4px 12px 4px 0;color:#555">Conta tentada</td><td><strong>${escapeHtml(account)}</strong></td></tr>
@@ -117,5 +117,5 @@ export function loginAlertEmail(i: LoginAlertInput): Omit<MailMessage, 'to'> {
 </table>
 <p>Se persistir, considere ativar CAPTCHA no Supabase Auth e revise o Audit Log no <a href="${escapeHtml(i.siteUrl)}/admin">painel</a>.</p>
 </div>`;
-  return { subject: '[NO OFF] Alerta: muitas tentativas de login falhas', text: lines.join('\n'), html };
+  return { subject: '[Ingressos+] Alerta: muitas tentativas de login falhas', text: lines.join('\n'), html };
 }

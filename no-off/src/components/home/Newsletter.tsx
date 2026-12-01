@@ -35,13 +35,13 @@ export function Newsletter() {
     <section className="border-t border-line bg-ink-2">
       <div className="container-site grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
-          <p className="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-wide2 text-red-bright">
-            <span className="h-px w-8 bg-red/60" /> Newsletter
+          <p className="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-wide2 text-brand-bright">
+            <span className="h-px w-8 bg-brand/60" /> Newsletter
           </p>
           <h2 className="mt-4 font-display text-[40px] font-extrabold uppercase leading-[0.9] tracking-tight sm:text-[60px]">
             Receba o melhor
             <br />
-            da <span className="text-red-bright">noite.</span>
+            da <span className="text-brand-bright">noite.</span>
           </h2>
         </div>
         <div>
@@ -60,7 +60,7 @@ export function Newsletter() {
                 if (state === 'error') setState('idle');
               }}
               placeholder="Seu melhor e-mail"
-              className="h-[52px] flex-1 rounded-full border border-line bg-ink px-6 text-sm text-bone placeholder:text-mute/60 transition-colors focus:border-red focus:outline-none"
+              className="h-[52px] flex-1 rounded-full border border-line bg-ink px-6 text-sm text-bone placeholder:text-mute/60 transition-colors focus:border-brand focus:outline-none"
             />
             <button type="submit" disabled={state === 'loading'} className="btn-primary group h-[52px] px-8">
               {state === 'loading' ? 'Enviando…' : 'Inscrever-se'}
@@ -69,7 +69,7 @@ export function Newsletter() {
           </form>
           <p
             role="status"
-            className={`mt-4 flex min-h-[20px] items-center gap-2 text-[13px] ${state === 'error' ? 'text-bone' : 'text-red-bright'}`}
+            className={`mt-4 flex min-h-[20px] items-center gap-2 text-[13px] ${state === 'error' ? 'text-bone' : 'text-brand-bright'}`}
           >
             {done && <Check className="h-4 w-4" />}
             {(done || state === 'error') && message}

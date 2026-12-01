@@ -96,7 +96,7 @@ export default function VenuePage() {
             <span className="eyebrow text-bone/80">{CATEGORY_LABEL[venue.category]}</span>
             {venue.approved && <ApprovedBadge />}
           </div>
-          <h1 className="mt-5 max-w-4xl animate-fade-up font-display text-[48px] font-extrabold uppercase leading-[0.9] tracking-tight sm:text-[80px] lg:text-[104px]">
+          <h1 className="mt-5 max-w-4xl animate-fade-up font-display text-[48px] font-extrabold leading-[0.9] tracking-[-0.03em] sm:text-[80px] lg:text-[104px]">
             {venue.name}
           </h1>
           <p className="mt-5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-nav text-bone/75">
@@ -107,11 +107,11 @@ export default function VenuePage() {
               <Score value={count ? stats!.avg_rating : null} size="xl" />
               <ReviewCount n={count} className="mt-2 block" />
             </div>
-            <a href="#precos" className="group block border-l border-red/50 pl-6 sm:pl-8" aria-label="Ver média de preços">
-              <p className="text-[9px] font-extrabold uppercase tracking-wide2 text-red-bright">Média de preços</p>
+            <a href="#precos" className="group block border-l border-brand/50 pl-6 sm:pl-8" aria-label="Ver média de preços">
+              <p className="text-[9px] font-extrabold uppercase tracking-wide2 text-brand-bright">Média de preços</p>
               {hasAvgPrice(venue) ? (
                 <>
-                  <p className="mt-2 font-display text-[44px] font-extrabold leading-none tracking-tight text-red-bright sm:text-[56px]">{brl(venue.avg_price)}</p>
+                  <p className="mt-2 font-display text-[44px] font-extrabold leading-none tracking-tight text-brand-bright sm:text-[56px]">{brl(venue.avg_price)}</p>
                   <p className="mt-2 text-[11px] font-semibold uppercase tracking-nav text-bone/70">Por pessoa</p>
                 </>
               ) : (
@@ -190,7 +190,7 @@ export default function VenuePage() {
                     <div key={label} className="grid grid-cols-[60px_1fr_28px] items-center gap-3 text-[11px]">
                       <span className="text-mute">{label}</span>
                       <span className="h-[3px] overflow-hidden rounded-full bg-line">
-                        <span className="block h-full bg-red" style={{ width: `${((stats?.distribution[i] ?? 0) / maxBucket) * 100}%` }} />
+                        <span className="block h-full bg-brand" style={{ width: `${((stats?.distribution[i] ?? 0) / maxBucket) * 100}%` }} />
                       </span>
                       <span className="text-right text-mute">{stats?.distribution[i] ?? 0}</span>
                     </div>
@@ -206,7 +206,7 @@ export default function VenuePage() {
                       <li key={c.key}>
                         <div className="flex justify-between text-[12px]">
                           <span className="text-bone/85">{c.label}</span>
-                          <span className="font-display font-bold text-red-bright">{count ? v.toFixed(1) : '—'}</span>
+                          <span className="font-display font-bold text-brand-bright">{count ? v.toFixed(1) : '—'}</span>
                         </div>
                         <span className="mt-2 block h-[3px] overflow-hidden rounded-full bg-line">
                           <span className="block h-full bg-bone/80" style={{ width: `${count ? v * 10 : 0}%` }} />
@@ -284,7 +284,7 @@ export default function VenuePage() {
                     <li key={e.id}>
                       <Link href={`/eventos/${e.slug}`} className="group flex items-center justify-between gap-4 py-4">
                         <span className="text-[12px] text-mute">{d.full}</span>
-                        <span className="flex-1 truncate text-sm font-semibold group-hover:text-red-bright">{e.name}</span>
+                        <span className="flex-1 truncate text-sm font-semibold group-hover:text-brand-bright">{e.name}</span>
                         <span className="text-[12px] text-mute">{eventPriceText(e, formatBRL)}</span>
                       </Link>
                     </li>

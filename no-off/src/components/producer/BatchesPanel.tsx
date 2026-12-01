@@ -55,7 +55,7 @@ export function BatchesPanel({ eventId }: { eventId: string }) {
       ) : data.batches.length === 0 ? (
         <EmptyState title="Nenhum lote" text="Crie o 1º lote (ex.: Pista · 1º lote · R$ 40 · 100 un. até sexta 23h)." />
       ) : (
-        <div className="overflow-x-auto rounded-card border border-line">
+        <div className="card overflow-x-auto">
           <table className="w-full min-w-[900px] text-left text-[13px]">
             <thead className="border-b border-line text-[10px] uppercase tracking-nav text-mute">
               <tr><th className="p-4">Tipo / ordem</th><th className="p-4">Lote</th><th className="p-4">Preço</th><th className="p-4">Vendidos / total</th><th className="p-4">Janela de vendas</th><th className="p-4">Situação</th><th className="p-4" /></tr>
@@ -70,7 +70,7 @@ export function BatchesPanel({ eventId }: { eventId: string }) {
                     <td className="p-4">{brlCents(b.price)}</td>
                     <td className="p-4">{s ? `${s.sold}${s.reserved ? ` (+${s.reserved} reserv.)` : ''} / ${b.quantity}` : `— / ${b.quantity}`}</td>
                     <td className="p-4 text-[12px] text-mute">{fmt(b.sales_start)} → {fmt(b.sales_end)}</td>
-                    <td className="p-4"><span className={clsx('text-[10px] font-bold uppercase tracking-nav', s?.state === 'on_sale' ? 'text-red-bright' : 'text-mute')}>{s ? BATCH_STATE_LABEL[s.state] : '—'}</span></td>
+                    <td className="p-4"><span className={clsx('text-[10px] font-bold uppercase tracking-nav', s?.state === 'on_sale' ? 'text-brand-bright' : 'text-mute')}>{s ? BATCH_STATE_LABEL[s.state] : '—'}</span></td>
                     <td className="p-4">
                       <div className="flex justify-end gap-2">
                         <IconBtn label="Editar" onClick={() => setEditing(b)}><Pencil className="h-3.5 w-3.5" /></IconBtn>
@@ -95,7 +95,7 @@ export function BatchesPanel({ eventId }: { eventId: string }) {
 
 function IconBtn({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} title={label} aria-label={label} className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-mute hover:border-bone hover:text-bone">
+    <button onClick={onClick} title={label} aria-label={label} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-mute transition-colors hover:border-brand/50 hover:bg-brand-soft hover:text-bone">
       {children}
     </button>
   );

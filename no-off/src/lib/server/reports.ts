@@ -101,7 +101,7 @@ export function toCsv(tables: Table[]): string {
 
 export async function toXlsx(tables: Table[], eventName: string): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'NO OFF';
+  wb.creator = 'Ingressos+';
   wb.created = new Date();
   for (const t of tables) {
     const ws = wb.addWorksheet(t.title.slice(0, 31));
@@ -110,7 +110,7 @@ export async function toXlsx(tables: Table[], eventName: string): Promise<Buffer
     const head = ws.addRow(t.header);
     head.font = { bold: true, color: { argb: 'FFFFFFFF' } };
     head.eachCell((c) => {
-      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE10600' } };
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF7900FF' } };
     });
     for (const r of t.rows) {
       const row = ws.addRow(r.map((v) => (v === null ? '' : v)));
@@ -139,13 +139,13 @@ const winAnsi = (s: string) =>
 export async function toPdf(tables: Table[], r: EventReport): Promise<Buffer> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(`Relatório — ${winAnsi(r.event.name)}`);
-  pdf.setCreator('NO OFF');
+  pdf.setCreator('Ingressos+');
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const W = 842; // A4 paisagem
   const H = 595;
   const M = 32;
-  const red = rgb(0.882, 0.024, 0);
+  const brand = rgb(0.475, 0, 1); // #7900FF
   let page: PDFPage = pdf.addPage([W, H]);
   let y = H - M;
 
@@ -160,8 +160,8 @@ export async function toPdf(tables: Table[], r: EventReport): Promise<Buffer> {
     y = H - M;
   };
 
-  text('NO', M, 18, bold);
-  page.drawText('OFF', { x: M + bold.widthOfTextAtSize('NO ', 18), y, size: 18, font: bold, color: red });
+  text('ingressos', M, 18, bold);
+  page.drawText('+', { x: M + bold.widthOfTextAtSize('ingressos', 18) + 1, y, size: 18, font: bold, color: brand });
   y -= 22;
   text(`Relatório final — ${r.event.name}`, M, 13, bold);
   y -= 15;
@@ -170,7 +170,7 @@ export async function toPdf(tables: Table[], r: EventReport): Promise<Buffer> {
 
   for (const t of tables) {
     if (y < M + 60) newPage();
-    text(t.title, M, 11, bold, red);
+    text(t.title, M, 11, bold, brand);
     y -= 14;
     const cols = t.header.length;
     const colW = (W - 2 * M) / cols;

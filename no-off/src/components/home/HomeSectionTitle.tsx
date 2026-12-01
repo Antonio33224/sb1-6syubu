@@ -23,9 +23,9 @@ export function HomeSectionTitle({
   return (
     <div className="mb-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 sm:mb-12">
       <div className="max-w-3xl">
-        <p className="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-wide2 text-red-bright">
+        <p className="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-wide2 text-brand-bright">
           <span className="font-display text-bone/40">{index}</span>
-          <span className="h-px w-8 bg-red/60" />
+          <span className="h-px w-8 bg-brand/60" />
           {eyebrow}
         </p>
         <h2 className="mt-4 font-display text-[38px] font-extrabold uppercase leading-[0.9] tracking-[-0.03em] text-bone text-balance sm:text-[56px] lg:text-[68px]">

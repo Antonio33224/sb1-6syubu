@@ -31,7 +31,7 @@ export function DashboardPanel({ eventId }: { eventId: string }) {
     <div className="flex flex-col gap-10">
       <div className="flex items-center justify-between">
         <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-nav text-mute">
-          <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-red" /></span>
+          <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-brand" /></span>
           Ao vivo
         </p>
         <button onClick={() => void reload()} className="btn-ghost btn-sm"><RefreshCw className={clsx('h-3.5 w-3.5', loading && 'animate-spin')} /> Atualizar</button>
@@ -45,7 +45,7 @@ export function DashboardPanel({ eventId }: { eventId: string }) {
       </div>
       {occupancy !== null && (
         <div className="h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={occupancy} aria-valuemin={0} aria-valuemax={100} aria-label="Ocupação">
-          <div className="h-full bg-red transition-all duration-700" style={{ width: `${occupancy}%` }} />
+          <div className="h-full bg-brand transition-all duration-700" style={{ width: `${occupancy}%` }} />
         </div>
       )}
 
@@ -65,11 +65,11 @@ export function DashboardPanel({ eventId }: { eventId: string }) {
               <div key={b.batch_id} className="card p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
                   <span className="font-semibold">{TICKET_TYPE_LABEL[b.ticket_type]} · {b.name} <span className="ml-2 text-mute">{brlCents(Number(b.price))}</span></span>
-                  <span className={clsx('text-[10px] font-bold uppercase tracking-nav', b.state === 'on_sale' ? 'text-red-bright' : 'text-mute')}>{BATCH_STATE_LABEL[b.state]}</span>
+                  <span className={clsx('text-[10px] font-bold uppercase tracking-nav', b.state === 'on_sale' ? 'text-brand-bright' : 'text-mute')}>{BATCH_STATE_LABEL[b.state]}</span>
                 </div>
                 <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-line">
-                  <div className="bg-red" style={{ width: `${(b.sold / b.quantity) * 100}%` }} />
-                  <div className="bg-red/40" style={{ width: `${(b.reserved / b.quantity) * 100}%` }} />
+                  <div className="bg-brand" style={{ width: `${(b.sold / b.quantity) * 100}%` }} />
+                  <div className="bg-brand/40" style={{ width: `${(b.reserved / b.quantity) * 100}%` }} />
                 </div>
                 <p className="mt-2 text-[11px] text-mute">{b.sold} vendidos{b.reserved ? ` · ${b.reserved} reservados` : ''} · {b.available} disponíveis · {pct}%</p>
               </div>
@@ -90,7 +90,7 @@ export function DashboardPanel({ eventId }: { eventId: string }) {
                 <span>{o.buyer_name} <span className="ml-2 text-[11px] text-mute">{new Date(o.created_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</span></span>
                 <span className="flex items-center gap-4">
                   <span className="text-[11px] text-mute">{o.payment_method ? PAYMENT_METHOD_LABEL[o.payment_method] ?? o.payment_method : ''}</span>
-                  <span className={clsx('text-[10px] font-bold uppercase tracking-nav', o.status === 'paid' ? 'text-red-bright' : 'text-mute')}>{ORDER_STATUS_LABEL[o.status]}</span>
+                  <span className={clsx('text-[10px] font-bold uppercase tracking-nav', o.status === 'paid' ? 'text-brand-bright' : 'text-mute')}>{ORDER_STATUS_LABEL[o.status]}</span>
                   <span className="font-semibold">{brlCents(Number(o.total))}</span>
                 </span>
               </li>

@@ -95,7 +95,7 @@ export function VipPanel({ event }: { event: EventItem }) {
       ) : list.length === 0 ? (
         <EmptyState title="Nenhum nome" text="Adicione manualmente, importe um CSV (nome;cpf;email;celular;observacao) ou gere um link de inscrição." />
       ) : (
-        <div className="overflow-x-auto rounded-card border border-line">
+        <div className="card overflow-x-auto">
           <table className="w-full min-w-[860px] text-left text-[13px]">
             <thead className="border-b border-line text-[10px] uppercase tracking-nav text-mute">
               <tr><th className="p-4">Nome</th><th className="p-4">CPF</th><th className="p-4">Contato</th><th className="p-4">Observação</th><th className="p-4">Status</th><th className="p-4" /></tr>
@@ -144,7 +144,7 @@ function VipRow({ v, act }: { v: VipEntry; act: (fn: () => Promise<void>, msg?: 
         <input value={note} onChange={(e) => setNote(e.target.value)} onBlur={() => note !== v.note && act(() => producerService.updateVipNote(v.id, note), 'Observação salva.')} maxLength={300} placeholder="—" className="w-full min-w-[160px] bg-transparent text-[12px] outline-none focus:text-bone" aria-label={`Observação de ${v.name}`} />
       </td>
       <td className="p-4">
-        <span className={clsx('text-[10px] font-bold uppercase tracking-nav', v.checked_in_at ? 'text-red-bright' : 'text-mute')}>
+        <span className={clsx('text-[10px] font-bold uppercase tracking-nav', v.checked_in_at ? 'text-brand-bright' : 'text-mute')}>
           {v.checked_in_at ? `Presente ${new Date(v.checked_in_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : v.status === 'pending' ? 'Pendente' : v.status === 'approved' ? 'Aprovado' : 'Recusado'}
         </span>
       </td>

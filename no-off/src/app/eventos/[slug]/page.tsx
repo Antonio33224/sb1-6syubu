@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const where = r.location_hidden ? String(r.city ?? '') : [r.location_name, r.city].filter(Boolean).join(' · ');
   return {
     title: name,
-    description: `${name} — ${where}. Ingressos na NO OFF.`.slice(0, 160),
-    openGraph: { title: name, description: `Ingressos na NO OFF · ${where}`, images: r.cover_image ? [{ url: String(r.cover_image) }] : undefined },
+    description: `${name} — ${where}. Ingressos no Ingressos+.`.slice(0, 160),
+    openGraph: { title: name, description: `Ingressos no Ingressos+ · ${where}`, images: r.cover_image ? [{ url: String(r.cover_image) }] : undefined },
     robots: r.name_hidden ? { index: false } : undefined,
   };
 }

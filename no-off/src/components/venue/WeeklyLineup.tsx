@@ -35,7 +35,7 @@ export function WeeklyLineup({ venue, events, nextLater }: { venue: Venue; event
       <div className="container-site py-14 lg:py-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-wide2 text-red-bright">Programação · {range}</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-wide2 text-brand-bright">Programação · {range}</p>
             <h2 className="section-title mt-3">Atrações da semana</h2>
           </div>
           {list.length > 0 && (
@@ -81,23 +81,23 @@ export function WeeklyLineup({ venue, events, nextLater }: { venue: Venue; event
                         <Photo src={e.cover_image} alt={e.name} />
                       </div>
                       <div className="hidden sm:order-1 sm:block">
-                        <p className="font-display text-[15px] font-bold uppercase tracking-tight">{relativeDayLabel(e.event_date)}</p>
+                        <p className="font-display text-[15px] font-bold tracking-[-0.03em]">{relativeDayLabel(e.event_date)}</p>
                         <p className="mt-1 text-[11px] text-mute">{formatEventDate(e.event_date).full}</p>
                       </div>
                       <div className="min-w-0 sm:order-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-nav text-red-bright sm:hidden">
+                        <p className="text-[10px] font-semibold uppercase tracking-nav text-brand-bright sm:hidden">
                           {relativeDayLabel(e.event_date)} · {e.start_time}
                         </p>
-                        <p className="mt-1 truncate font-display text-[16px] font-bold uppercase tracking-tight transition-colors group-hover:text-red-bright sm:mt-0 sm:text-[18px]">
+                        <p className="mt-1 truncate font-display text-[16px] font-bold tracking-[-0.03em] transition-colors group-hover:text-brand-bright sm:mt-0 sm:text-[18px]">
                           {e.dj_names.length ? e.dj_names.join(' · ') : e.name}
                         </p>
                         <p className="mt-1 truncate text-[12px] text-mute">{e.name}</p>
                       </div>
                       <div className="flex items-center gap-4 sm:order-4">
                         <span className="hidden items-center gap-1.5 font-display text-[18px] font-bold tracking-tight sm:inline-flex">
-                          <Clock className="h-3.5 w-3.5 text-red-bright" /> {e.start_time}
+                          <Clock className="h-3.5 w-3.5 text-brand-bright" /> {e.start_time}
                         </span>
-                        <ArrowRight className="h-4 w-4 text-mute transition-all group-hover:translate-x-1 group-hover:text-red-bright" />
+                        <ArrowRight className="h-4 w-4 text-mute transition-all group-hover:translate-x-1 group-hover:text-brand-bright" />
                       </div>
                     </Link>
                   </li>
@@ -121,13 +121,13 @@ function DayChip({ active, disabled, onClick, top, bottom, dot }: { active: bool
       onClick={onClick}
       className={clsx(
         'relative flex h-[68px] w-[64px] shrink-0 flex-col items-center justify-center rounded-card border transition-all duration-300',
-        active ? 'border-red bg-red text-bone' : 'border-line text-bone hover:border-bone/60',
+        active ? 'border-brand bg-brand text-bone' : 'border-line text-bone hover:border-bone/60',
         disabled && 'cursor-not-allowed opacity-30 hover:border-line',
       )}
     >
       <span className={clsx('text-[9px] font-bold uppercase tracking-nav', active ? 'text-ink/70' : 'text-mute')}>{top}</span>
       <span className="mt-1 font-display text-[20px] font-extrabold leading-none">{bottom}</span>
-      {dot && !active && <span className="absolute bottom-2 h-1 w-1 rounded-full bg-red" />}
+      {dot && !active && <span className="absolute bottom-2 h-1 w-1 rounded-full bg-brand" />}
     </button>
   );
 }
@@ -141,28 +141,28 @@ function FeaturedAttraction({ event, isNext }: { event: Ev; isNext: boolean }) {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/30 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-panel" />
         <div className="absolute left-5 top-5 flex items-center gap-2">
           {isNext && (
-            <span className="inline-flex items-center gap-1.5 rounded-sm bg-red px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-bone">
+            <span className="inline-flex items-center gap-1.5 rounded-sm bg-brand px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-bone">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink" /> Próxima atração
             </span>
           )}        </div>
         <div className="absolute bottom-5 left-5 rounded-sm bg-ink/85 px-3.5 py-2.5 text-center backdrop-blur-sm">
           <p className="font-display text-[30px] font-extrabold leading-none">{d.day}</p>
-          <p className="mt-1 text-[9px] font-bold tracking-nav text-red-bright">{d.month}</p>
+          <p className="mt-1 text-[9px] font-bold tracking-nav text-brand-bright">{d.month}</p>
         </div>
       </Link>
       <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-        <p className="text-[11px] font-bold uppercase tracking-nav text-red-bright">
+        <p className="text-[11px] font-bold uppercase tracking-nav text-brand-bright">
           {relativeDayLabel(event.event_date)}
           {relativeDayLabel(event.event_date) !== WEEKDAY_LONG[weekdayOf(event.event_date)] && ` · ${WEEKDAY_LONG[weekdayOf(event.event_date)]}`}
         </p>
-        <h3 className="mt-4 font-display text-[30px] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-[40px]">
+        <h3 className="mt-4 font-display text-[30px] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[40px]">
           {event.dj_names.length ? event.dj_names[0] : event.name}
         </h3>
         {event.dj_names.length > 1 && (
           <p className="mt-2 text-[13px] font-semibold uppercase tracking-nav text-bone/70">+ {event.dj_names.slice(1).join(' · ')}</p>
         )}
         <p className="mt-5 flex items-center gap-2 text-[14px] font-semibold text-bone">
-          <Disc3 className="h-4 w-4 text-red-bright" /> {event.name}
+          <Disc3 className="h-4 w-4 text-brand-bright" /> {event.name}
         </p>
         {event.description && <p className="mt-3 line-clamp-3 text-[14px] leading-relaxed text-mute">{event.description}</p>}
 
@@ -199,13 +199,13 @@ function Info({ label, value }: { label: string; value: string }) {
 function EmptyLineup({ venue, nextLater }: { venue: Venue; nextLater: Ev | null }) {
   return (
     <div className="relative overflow-hidden rounded-card border border-line bg-panel">
-      <div className="pointer-events-none absolute -left-24 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-red/10 blur-3xl" />
+      <div className="pointer-events-none absolute -left-24 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-brand/10 blur-3xl" />
       <div className="relative flex flex-col items-start gap-6 px-6 py-12 sm:flex-row sm:items-center sm:px-10">
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-red/40 text-red-bright">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-brand/40 text-brand-bright">
           <CalendarX2 className="h-6 w-6" strokeWidth={1.6} />
         </span>
         <div className="flex-1">
-          <p className="font-display text-[20px] font-extrabold uppercase tracking-tight">Nenhuma atração divulgada ainda</p>
+          <p className="font-display text-[20px] font-extrabold tracking-[-0.03em]">Nenhuma atração divulgada ainda</p>
           <p className="mt-2 max-w-lg text-[14px] leading-relaxed text-mute">
             {venue.name} ainda não divulgou a programação para os próximos 7 dias. Assim que os DJs e festas forem anunciados, eles aparecem aqui.
           </p>

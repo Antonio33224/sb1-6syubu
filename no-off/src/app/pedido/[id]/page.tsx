@@ -87,15 +87,17 @@ function Pedido() {
   const d = order.event ? formatEventDate(order.event.event_date) : null;
 
   return (
-    <section className="container-site max-w-3xl py-14 sm:py-20">
+    <section className="container-site max-w-3xl py-12 sm:py-16">
       <div className="flex items-center gap-3">
-        {paid ? <CheckCircle2 className="h-7 w-7 text-red-bright" /> : pending ? <Clock className="h-7 w-7 text-mute" /> : <XCircle className="h-7 w-7 text-mute" />}
-        <p className="eyebrow">{ORDER_STATUS_LABEL[order.status]}</p>
+        <span className={paid ? 'badge-success' : pending ? 'badge-warning' : 'badge-danger'}>
+          {paid ? <CheckCircle2 className="h-3.5 w-3.5" /> : pending ? <Clock className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
+          {ORDER_STATUS_LABEL[order.status]}
+        </span>
       </div>
-      <h1 className="mt-5 font-display text-[36px] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-[52px]">
+      <h1 className="mt-5 font-display text-[34px] font-extrabold leading-[1] tracking-[-0.04em] sm:text-[50px]">
         {paid ? 'Compra confirmada.' : pending ? 'Aguardando o pagamento.' : 'Pedido não concluído.'}
       </h1>
-      <p className="mt-5 max-w-xl text-[15px] text-mute">
+      <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-soft">
         {paid
           ? `Emitimos ${tickets} ${tickets === 1 ? 'ingresso' : 'ingressos'} com QR Code único. Enviamos por e-mail para ${order.buyer_email} e eles já estão em Meus ingressos.`
           : pending
@@ -122,31 +124,31 @@ function Pedido() {
         </div>
       )}
 
-      <div className="card mt-10 divide-y divide-line">
+      <div className="card mt-10 divide-y divide-line overflow-hidden">
         {order.event && d && (
           <div className="p-6">
-            <p className="eyebrow">{d.full} · {order.event.start_time}</p>
-            <p className="mt-2 font-display text-[20px] font-extrabold uppercase tracking-tight">{order.event.name}</p>
+            <p className="text-[12px] font-bold text-brand-bright">{d.full} · {order.event.start_time}</p>
+            <p className="mt-1.5 font-display text-[20px] font-extrabold tracking-[-0.02em]">{order.event.name}</p>
             <p className="mt-1 text-[12px] text-mute">{order.event.venue.name} · {order.event.city ?? order.event.venue.city}</p>
           </div>
         )}
         <ul className="p-6 text-[13px]">
           {order.items.map((it, i) => (
-            <li key={i} className="flex justify-between py-1"><span>{it.quantity}× {it.batch?.name ?? 'Ingresso'}</span><span>{brlCents(it.quantity * Number(it.unit_price))}</span></li>
+            <li key={i} className="flex justify-between py-1.5 text-soft"><span>{it.quantity}× {it.batch?.name ?? 'Ingresso'}</span><span>{brlCents(it.quantity * Number(it.unit_price))}</span></li>
           ))}
         </ul>
         <div className="flex items-center justify-between p-6">
           <span className="text-[12px] text-mute">{order.payment_method ? PAYMENT_METHOD_LABEL[order.payment_method] ?? order.payment_method : 'Pagamento'}{order.installments && order.installments > 1 ? ` · ${order.installments}x` : ''}</span>
-          <span className="font-display text-[22px] font-extrabold text-red-bright">{brlCents(order.total)}</span>
+          <span className="font-display text-[24px] font-extrabold tracking-[-0.02em]">{brlCents(order.total)}</span>
         </div>
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
         {paid && <Link href="/meus-ingressos" className="btn-primary"><Ticket className="h-4 w-4" /> Ver meus ingressos</Link>}
         {!paid && !reservationOpen && order.event && <Link href={`/eventos/${order.event.slug}`} className="btn-primary">Tentar de novo</Link>}
-        <Link href="/eventos" className="btn-ghost">Agenda</Link>
+        <Link href="/eventos" className="btn-ghost">Descobrir eventos</Link>
       </div>
-      <p className="mt-8 text-[11px] text-mute">Pedido {order.id}</p>
+      <p className="mt-8 font-mono text-[11px] text-mute">Pedido {order.id}</p>
     </section>
   );
 }

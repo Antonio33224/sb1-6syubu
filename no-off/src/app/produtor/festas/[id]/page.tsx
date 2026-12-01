@@ -40,7 +40,7 @@ function NewEvent() {
   return (
     <section className="container-site py-12 sm:py-16">
       <Link href="/produtor" className="link-arrow"><ArrowLeft className="h-3.5 w-3.5" /> Minhas festas</Link>
-      <h1 className="mt-6 font-display text-[36px] font-extrabold uppercase leading-none tracking-tight sm:text-[48px]">Nova festa.</h1>
+      <h1 className="mt-6 font-display text-[36px] font-extrabold leading-none tracking-[-0.03em] sm:text-[48px]">Nova festa.</h1>
       <p className="mt-4 max-w-xl text-[13px] text-mute">Salve como rascunho, crie os lotes e publique quando estiver tudo pronto.</p>
       <div className="mt-10"><EventForm /></div>
     </section>
@@ -68,11 +68,11 @@ function ManageEvent({ id }: { id: string }) {
       <Link href="/produtor" className="link-arrow"><ArrowLeft className="h-3.5 w-3.5" /> Minhas festas</Link>
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">{formatDate(event.event_date)} · {event.start_time} · {event.status === 'published' ? 'Publicada' : event.status === 'draft' ? 'Rascunho' : event.status === 'suspended' ? 'Suspensa pela NO OFF' : 'Cancelada'}</p>
-          <h1 className="mt-3 font-display text-[32px] font-extrabold uppercase leading-none tracking-tight sm:text-[44px]">{event.name}</h1>
+          <p className="eyebrow">{formatDate(event.event_date)} · {event.start_time} · {event.status === 'published' ? 'Publicada' : event.status === 'draft' ? 'Rascunho' : event.status === 'suspended' ? 'Suspensa pelo Ingressos+' : 'Cancelada'}</p>
+          <h1 className="mt-3 font-display text-[32px] font-extrabold leading-none tracking-[-0.03em] sm:text-[44px]">{event.name}</h1>
           {event.visibility !== 'visible' && (
             <p className="mt-3 text-[12px] text-mute">
-              Visibilidade definida pela NO OFF: <strong className="text-bone">{event.visibility === 'hidden' ? 'Oculta' : 'Visível com informações ocultas'}</strong>
+              Visibilidade definida pelo Ingressos+: <strong className="text-bone">{event.visibility === 'hidden' ? 'Oculta' : 'Visível com informações ocultas'}</strong>
             </p>
           )}
         </div>

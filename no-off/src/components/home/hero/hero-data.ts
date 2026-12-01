@@ -62,7 +62,7 @@ export interface HeroSlide {
   endsAt: string | null;
 }
 
-/** Venda aberta = lotes NO OFF ou link externo de ingressos, em data futura. */
+/** Venda aberta = lotes Ingressos+ ou link externo de ingressos, em data futura. */
 export function isOnSale(e: Pick<HeroSource, 'event_date' | 'has_tickets' | 'ticket_url'>, today: string): boolean {
   return e.event_date >= today && (Boolean(e.has_tickets) || Boolean(e.ticket_url));
 }

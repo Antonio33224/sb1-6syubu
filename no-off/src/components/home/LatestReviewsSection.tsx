@@ -59,7 +59,7 @@ function FeaturedReview({ item, stats }: { item: ReviewWithMeta; stats?: VenueSt
     <Link href={`/boates/${item.venue.slug}`} className="group relative block aspect-[4/3.4] overflow-hidden rounded-card border border-line bg-panel lg:aspect-auto lg:min-h-[340px]">
       <Photo src={item.venue.cover_image} alt={item.venue.name} />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/20" />
-      <span className="absolute left-5 top-5 rounded-sm bg-red px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-bone sm:left-6 sm:top-6">
+      <span className="absolute left-5 top-5 rounded-sm bg-brand px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-nav text-bone sm:left-6 sm:top-6">
         Review
       </span>
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
@@ -84,7 +84,7 @@ function ReviewListRow({ item, stats, index }: { item: ReviewWithMeta; stats?: V
         <Photo src={item.venue.cover_image} alt={item.venue.name} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-display text-[15px] font-bold uppercase tracking-tight transition-colors group-hover:text-red-bright sm:text-[16px]">
+        <p className="truncate font-display text-[15px] font-bold uppercase tracking-tight transition-colors group-hover:text-brand-bright sm:text-[16px]">
           {item.venue.name}
         </p>
         <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-nav text-mute">{item.venue.city}</p>

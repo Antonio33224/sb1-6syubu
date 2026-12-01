@@ -30,8 +30,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
         <div className="container-site flex min-h-[460px] flex-col justify-end py-14">
           <Link href="/editorial" className="eyebrow hover:text-bone">← Editorial</Link>
-          <p className="eyebrow mt-8 text-red-bright">{article.kicker}</p>
-          <h1 className="mt-4 max-w-4xl font-display text-[44px] font-extrabold uppercase leading-[0.92] tracking-tight sm:text-[72px]">{article.title}</h1>
+          <p className="eyebrow mt-8 text-brand-bright">{article.kicker}</p>
+          <h1 className="mt-4 max-w-4xl font-display text-[44px] font-extrabold leading-[0.92] tracking-[-0.03em] sm:text-[72px]">{article.title}</h1>
           <p className="mt-6 text-[11px] uppercase tracking-nav text-mute">{article.author} · {formatDate(article.date)} · {article.readMinutes} min</p>
         </div>
       </header>
@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {more.map((a) => (
               <Link key={a.slug} href={`/editorial/${a.slug}`} className="group block">
                 <div className="aspect-[16/10] overflow-hidden rounded-card border border-line"><Photo src={a.cover} alt={a.title} /></div>
-                <p className="mt-4 font-display text-[16px] font-bold uppercase tracking-tight group-hover:text-red-bright">{a.title}</p>
+                <p className="mt-4 font-display text-[16px] font-bold tracking-[-0.03em] group-hover:text-brand-bright">{a.title}</p>
               </Link>
             ))}
           </div>

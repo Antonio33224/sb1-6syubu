@@ -49,7 +49,7 @@ export function createReportHandler(deps: ProducerDeps = defaultProducerDeps) {
     if (error) return dbFail('report', error);
     const report = data as EventReport;
     const tables = buildTables(report, section);
-    const base = `nooff-${fileSafe(report.event.name)}-${section}`;
+    const base = `ingressos-mais-${fileSafe(report.event.name)}-${section}`;
     const headers = (type: string, ext: string) => ({
       'content-type': type,
       'content-disposition': `attachment; filename="${base}.${ext}"`,
@@ -89,6 +89,8 @@ export function createAdminEventsHandlers(deps: AdminDeps = defaultAdminDeps) {
       hide_capacity: z.boolean(),
     }),
     z.object({ action: z.literal('status'), status: z.enum(['draft', 'published', 'cancelled', 'suspended']), reason: z.string().trim().max(300).default('') }),
+    // Destaque da Home (migração 0009) — a função SQL confere is_admin() de novo.
+    z.object({ action: z.literal('featured'), featured: z.boolean(), order: z.number().int().min(0).max(999).default(0) }),
   ]);
 
   async function PATCH(req: Request, eventId: string) {
@@ -108,7 +110,9 @@ export function createAdminEventsHandlers(deps: AdminDeps = defaultAdminDeps) {
             p_hide_name: b.hide_name,
             p_hide_capacity: b.hide_capacity,
           })
-        : await g.auth.db.rpc('admin_set_event_status', { p_event: eventId, p_status: b.status, p_reason: b.reason });
+        : b.action === 'featured'
+          ? await g.auth.db.rpc('admin_set_event_featured', { p_event: eventId, p_featured: b.featured, p_order: b.order })
+          : await g.auth.db.rpc('admin_set_event_status', { p_event: eventId, p_status: b.status, p_reason: b.reason });
     if (error) return dbFail('events.patch', error);
     return json(200, { ok: true });
   }

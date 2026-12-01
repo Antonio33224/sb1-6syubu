@@ -63,27 +63,27 @@ export async function sendTicketEmails(svc: SupabaseClient, mailer: Mailer | nul
 
     const rows = tickets
       .map(
-        (t, i) => `<tr><td style="padding:16px;border-top:1px solid #292929">
-<img src="cid:qr-${t.id}@nooff" width="180" height="180" alt="QR Code do ingresso ${i + 1}" style="display:block;background:#fff;padding:6px;border-radius:6px"/>
-</td><td style="padding:16px;border-top:1px solid #292929;vertical-align:top;color:#f5f5f5">
-<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ff3b30">${escapeHtml(t.batch ? `${TICKET_TYPE_LABEL[t.batch.ticket_type]} · ${t.batch.name}` : 'Ingresso')}</div>
+        (t, i) => `<tr><td style="padding:16px;border-top:1px solid #221f2a">
+<img src="cid:qr-${t.id}@nooff" width="180" height="180" alt="QR Code do ingresso ${i + 1}" style="display:block;background:#fff;padding:6px;border-radius:10px"/>
+</td><td style="padding:16px;border-top:1px solid #221f2a;vertical-align:top;color:#ffffff">
+<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b57bff">${escapeHtml(t.batch ? `${TICKET_TYPE_LABEL[t.batch.ticket_type]} · ${t.batch.name}` : 'Ingresso')}</div>
 <div style="font-size:16px;font-weight:bold;margin-top:6px">${escapeHtml(t.holder_name)}</div>
-<div style="font-family:monospace;font-size:13px;color:#a0a0a0;margin-top:6px">${escapeHtml(t.code)}</div>
+<div style="font-family:monospace;font-size:13px;color:#c6c3cc;margin-top:6px">${escapeHtml(t.code)}</div>
 </td></tr>`,
       )
       .join('');
 
     const link = `${siteUrl}/meus-ingressos`;
-    const html = `<div style="background:#050505;padding:32px;font-family:Arial,sans-serif;color:#f5f5f5">
-<div style="font-size:24px;font-weight:800;letter-spacing:-0.5px">NO <span style="color:#ff3b30">OFF</span></div>
-<p style="color:#a0a0a0;font-size:12px;margin:4px 0 24px">Uma nova forma de adquirir experiências noturnas</p>
+    const html = `<div style="background:#050507;padding:32px;font-family:Arial,sans-serif;color:#ffffff">
+<div style="font-size:26px;font-weight:800;letter-spacing:-1px">ingressos<span style="color:#9200ff">+</span></div>
+<p style="color:#c6c3cc;font-size:12px;margin:4px 0 24px">Os melhores eventos, em um só lugar.</p>
 <h1 style="font-size:22px;margin:0 0 8px">Seus ingressos estão confirmados</h1>
 <p style="margin:0;font-size:15px"><strong>${escapeHtml(eventName)}</strong></p>
-<p style="margin:4px 0 0;color:#a0a0a0;font-size:13px">${escapeHtml(date)} · ${escapeHtml(ev?.start_time ?? '')}</p>
-<p style="margin:4px 0 20px;color:#a0a0a0;font-size:13px">${escapeHtml(where)}</p>
-<table style="border-collapse:collapse;width:100%;max-width:560px;background:#111;border:1px solid #292929;border-radius:6px">${rows}</table>
-<p style="font-size:13px;color:#a0a0a0;margin-top:20px">Apresente o QR Code na portaria (impresso ou na tela). Cada QR vale para uma entrada e é bloqueado após o uso.</p>
-<p style="font-size:13px"><a href="${escapeHtml(link)}" style="color:#ff3b30">Ver em Meus ingressos</a></p>
+<p style="margin:4px 0 0;color:#c6c3cc;font-size:13px">${escapeHtml(date)} · ${escapeHtml(ev?.start_time ?? '')}</p>
+<p style="margin:4px 0 20px;color:#c6c3cc;font-size:13px">${escapeHtml(where)}</p>
+<table style="border-collapse:collapse;width:100%;max-width:560px;background:#111017;border:1px solid #221f2a;border-radius:16px">${rows}</table>
+<p style="font-size:13px;color:#c6c3cc;margin-top:20px">Apresente o QR Code na entrada (impresso ou na tela). Cada QR vale para uma entrada e é bloqueado após o uso.</p>
+<p style="font-size:13px"><a href="${escapeHtml(link)}" style="color:#b57bff">Ver em Meus ingressos</a></p>
 <p style="font-size:11px;color:#666;margin-top:24px">Pedido ${escapeHtml(order!.id)}. Não compartilhe estes códigos.</p>
 </div>`;
     const text = [

@@ -48,16 +48,16 @@ export default function ListaVipPage() {
         <Photo src={data.event.cover_image} alt="" zoom={false} />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-7">
-          <p className="eyebrow text-red-bright">Lista VIP</p>
-          <p className="mt-3 font-display text-[32px] font-extrabold uppercase leading-[0.95] tracking-tight">{data.event.name ?? HIDDEN_TEXT.name}</p>
+          <p className="eyebrow text-brand-bright">Lista VIP</p>
+          <p className="mt-3 font-display text-[32px] font-extrabold leading-[0.95] tracking-[-0.03em]">{data.event.name ?? HIDDEN_TEXT.name}</p>
           <p className="mt-2 text-[13px] text-bone/80">{d.full} · {data.event.start_time} · {data.event.city}</p>
         </div>
       </div>
       <div className="flex flex-col justify-center">
         {done ? (
           <div className="flex flex-col items-start gap-4">
-            <CheckCircle2 className="h-10 w-10 text-red-bright" />
-            <h1 className="font-display text-[34px] font-extrabold uppercase leading-none tracking-tight">Inscrição enviada.</h1>
+            <CheckCircle2 className="h-10 w-10 text-brand-bright" />
+            <h1 className="font-display text-[34px] font-extrabold leading-none tracking-[-0.03em]">Inscrição enviada.</h1>
             <p className="text-mute">Seu nome entra na lista depois da aprovação do produtor. Leve um documento com foto no dia.</p>
             <Link href={`/eventos/${data.event.slug}`} className="btn-outline mt-4">Ver o evento</Link>
           </div>
@@ -65,7 +65,7 @@ export default function ListaVipPage() {
           <EmptyState title="Inscrições encerradas" text="Esta lista não aceita novos nomes." action={{ href: `/eventos/${data.event.slug}`, label: 'Ver o evento' }} />
         ) : (
           <form onSubmit={submit} className="flex flex-col gap-4">
-            <h1 className="font-display text-[34px] font-extrabold uppercase leading-none tracking-tight">Coloque seu nome na lista.</h1>
+            <h1 className="font-display text-[34px] font-extrabold leading-none tracking-[-0.03em]">Coloque seu nome na lista.</h1>
             <p className="text-[13px] text-mute">A inscrição fica pendente até a aprovação do produtor.</p>
             <label><span className="field-label">Nome completo</span><input className="field" autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
             <label><span className="field-label">E-mail</span><input className="field" type="email" autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>

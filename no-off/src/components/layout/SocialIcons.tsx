@@ -1,11 +1,24 @@
-export const SOCIALS = [
-  { key: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
-  { key: 'tiktok', label: 'TikTok', href: 'https://tiktok.com/' },
-  { key: 'youtube', label: 'YouTube', href: 'https://youtube.com/' },
-  { key: 'x', label: 'X', href: 'https://x.com/' },
-] as const;
+type SocialKey = 'instagram' | 'tiktok' | 'youtube' | 'x';
 
-export function SocialIcon({ name, className }: { name: (typeof SOCIALS)[number]['key']; className?: string }) {
+const safeUrl = (v: string | undefined) => {
+  const s = v?.trim();
+  return s && /^https:\/\/[^\s]+$/i.test(s) ? s : null;
+};
+
+/**
+ * Redes sociais da marca — SOMENTE as configuradas no ambiente
+ * (NEXT_PUBLIC_SOCIAL_INSTAGRAM, _TIKTOK, _YOUTUBE, _X). Nada de links genéricos.
+ */
+export const SOCIALS: { key: SocialKey; label: string; href: string }[] = (
+  [
+    { key: 'instagram', label: 'Instagram', href: safeUrl(process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM) },
+    { key: 'tiktok', label: 'TikTok', href: safeUrl(process.env.NEXT_PUBLIC_SOCIAL_TIKTOK) },
+    { key: 'youtube', label: 'YouTube', href: safeUrl(process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE) },
+    { key: 'x', label: 'X', href: safeUrl(process.env.NEXT_PUBLIC_SOCIAL_X) },
+  ] as { key: SocialKey; label: string; href: string | null }[]
+).filter((s): s is { key: SocialKey; label: string; href: string } => Boolean(s.href));
+
+export function SocialIcon({ name, className }: { name: SocialKey; className?: string }) {
   const common = { className, viewBox: '0 0 24 24', 'aria-hidden': true as const };
   switch (name) {
     case 'instagram':

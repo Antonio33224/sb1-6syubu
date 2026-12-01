@@ -116,7 +116,7 @@ export function CheckinPanel({ eventId }: { eventId: string }) {
               <p className="text-sm text-mute">Aponte a câmera para o QR Code do ingresso.</p>
             </div>
           )}
-          {scanning && <div className="pointer-events-none absolute inset-[18%] rounded-card border-2 border-red-bright" />}
+          {scanning && <div className="pointer-events-none absolute inset-[18%] rounded-card border-2 border-brand-bright" />}
         </div>
         <div className="flex flex-wrap gap-3">
           {scanning ? (
@@ -125,7 +125,7 @@ export function CheckinPanel({ eventId }: { eventId: string }) {
             <button onClick={start} className="btn-primary"><Camera className="h-4 w-4" /> Ler QR Code</button>
           )}
         </div>
-        {camError && <p role="alert" className="text-[13px] text-red-bright">{camError}</p>}
+        {camError && <p role="alert" className="text-[13px] text-brand-bright">{camError}</p>}
         <form onSubmit={(e) => { e.preventDefault(); void submitCode(code); setCode(''); }} className="flex gap-2">
           <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Ou digite o código (NO…)" className="field font-mono uppercase" aria-label="Código do ingresso" />
           <button disabled={busy} className="btn-outline">Validar</button>
@@ -138,15 +138,15 @@ export function CheckinPanel({ eventId }: { eventId: string }) {
           aria-live="assertive"
           className={clsx(
             'flex min-h-[180px] flex-col items-center justify-center gap-3 rounded-card border-2 p-6 text-center transition-colors',
-            !result ? 'border-line' : ok ? 'border-bone bg-bone/10' : 'border-red-bright bg-red-soft',
+            !result ? 'border-line' : ok ? 'border-bone bg-bone/10' : 'border-brand-bright bg-brand-soft',
           )}
         >
           {!result ? (
             <p className="text-sm text-mute">O resultado da leitura aparece aqui.</p>
           ) : (
             <>
-              {ok ? <CheckCircle2 className="h-12 w-12" /> : <XCircle className="h-12 w-12 text-red-bright" />}
-              <p className="font-display text-[24px] font-extrabold uppercase tracking-tight">{MESSAGES[result.result]}</p>
+              {ok ? <CheckCircle2 className="h-12 w-12" /> : <XCircle className="h-12 w-12 text-brand-bright" />}
+              <p className="font-display text-[24px] font-extrabold tracking-[-0.03em]">{MESSAGES[result.result]}</p>
               {'holder_name' in result && <p className="text-[15px]">{result.holder_name}</p>}
               {'batch' in result && result.batch && <p className="text-[12px] text-mute">{result.batch}</p>}
               {result.result === 'already_used' && <p className="text-[12px] text-mute">Usado em {new Date(result.used_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'medium' })}</p>}
@@ -173,7 +173,7 @@ export function CheckinPanel({ eventId }: { eventId: string }) {
                   {used ? (
                     <span className="text-[10px] font-bold uppercase tracking-nav text-mute">Já entrou {h.used_at ? new Date(h.used_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''}</span>
                   ) : blocked ? (
-                    <span className="text-[10px] font-bold uppercase tracking-nav text-red-bright">{h.status === 'cancelled' ? 'Cancelado' : 'Não aprovado'}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-nav text-brand-bright">{h.status === 'cancelled' ? 'Cancelado' : 'Não aprovado'}</span>
                   ) : (
                     <button disabled={busy} onClick={() => checkHit(h)} className="btn-primary btn-sm">Check-in</button>
                   )}

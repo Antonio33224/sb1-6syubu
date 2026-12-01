@@ -14,7 +14,7 @@ export function TopVenues({ rows, city }: { rows: RankingRow[] | null; city: str
   const top = rows?.slice(0, 5) ?? null;
   return (
     <section className="relative border-t border-line bg-ink-2 py-16 sm:py-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red/50 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent" />
       <div className="container-site">
         <HomeSectionTitle
           index="02"
@@ -50,7 +50,7 @@ function VenueTile({ row, big, index }: { row: RankingRow; big: boolean; index: 
       href={`/boates/${venue.slug}`}
       style={{ animationDelay: `${index * 70}ms` }}
       className={clsx(
-        'group relative block animate-fade-up overflow-hidden rounded-card border border-line bg-panel transition-colors duration-500 hover:border-red/50',
+        'group relative block animate-fade-up overflow-hidden rounded-card border border-line bg-panel transition-colors duration-500 hover:border-brand/50',
         big ? 'aspect-[4/5] sm:col-span-2 sm:aspect-[16/11] lg:row-span-2 lg:aspect-auto lg:min-h-[560px]' : 'aspect-[4/3.4]',
       )}
     >
@@ -76,7 +76,7 @@ function VenueTile({ row, big, index }: { row: RankingRow; big: boolean; index: 
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <h3 className={clsx('font-display font-extrabold uppercase leading-[0.95] tracking-tight transition-colors group-hover:text-red-bright', big ? 'text-[34px] sm:text-[48px]' : 'text-[19px]')}>
+            <h3 className={clsx('font-display font-extrabold uppercase leading-[0.95] tracking-tight transition-colors group-hover:text-brand-bright', big ? 'text-[34px] sm:text-[48px]' : 'text-[19px]')}>
               {venue.name}
             </h3>
             <p className="mt-2 flex items-center gap-1.5 truncate text-[10px] font-semibold uppercase tracking-nav text-bone/70">
@@ -90,20 +90,20 @@ function VenueTile({ row, big, index }: { row: RankingRow; big: boolean; index: 
         </div>
         <div className={clsx('flex items-center justify-between gap-3 border-t border-bone/10', big ? 'mt-4 pt-4' : 'mt-3 pt-3')}>
           <PriceTag venue={venue} tone="glass" />
-          {big && <span className="text-[10px] font-bold uppercase tracking-nav text-red-bright">Líder do ranking</span>}
+          {big && <span className="text-[10px] font-bold uppercase tracking-nav text-brand-bright">Líder do ranking</span>}
         </div>
       </div>
-      <span className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-red transition-transform duration-700 group-hover:scale-x-100" />
+      <span className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-brand transition-transform duration-700 group-hover:scale-x-100" />
     </Link>
   );
 }
 
 function RankIndicator({ change }: { change: number | null }) {
-  if (change === null) return <span className="rounded-sm bg-red px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-nav text-bone">Novo</span>;
+  if (change === null) return <span className="rounded-sm bg-brand px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-nav text-bone">Novo</span>;
   if (change === 0) return <span className="text-[9px] font-bold uppercase tracking-nav text-mute">= 7d</span>;
   const up = change > 0;
   return (
-    <span className={clsx('inline-flex items-center gap-0.5 text-[10px] font-bold', up ? 'text-red-bright' : 'text-mute')} title={`${up ? 'Subiu' : 'Caiu'} ${Math.abs(change)} posições em 7 dias`}>
+    <span className={clsx('inline-flex items-center gap-0.5 text-[10px] font-bold', up ? 'text-brand-bright' : 'text-mute')} title={`${up ? 'Subiu' : 'Caiu'} ${Math.abs(change)} posições em 7 dias`}>
       {up ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
       {Math.abs(change)}
     </span>
